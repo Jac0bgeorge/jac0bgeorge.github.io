@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jac0bgeorge.github.io/sitemap.xml
