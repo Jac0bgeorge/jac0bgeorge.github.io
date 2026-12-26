@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacob George | Trade and economic policy</title>
+<link rel="canonical" href="https://jac0bgeorge.github.io/">
+<meta property="og:title" content="Jacob George | Trade and economic policy">
+<meta property="og:description" content="Research on chip subsidies, India-Germany trade, the dollar and policing, with interactive dashboards.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jac0bgeorge.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314202e'/%3E%3Cpath d='M8 52h12V42h12V32h12V22h12v30z' fill='%2386b6ef'/%3E%3C/svg%3E">
+<meta name="description" content="Jacob George works on trade and international economic policy, with a focus on India and Asia.">
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+/* Navy and blues from the Beyond Subsidies deck. Orange is paused, red is cancelled, nowhere else. Same palette in both themes. */
+:root{color-scheme:light;--ink:#14202e;--soft:#55606e;--line:#d5dae1;--wash:#f2f5f9;--pale:#e4ecf7;--blue:#1c5cab;
+--c0:#1c5cab;--c1:#86b6ef;--c2:#f2a07b;--c3:#b3261e;--c4:#d9d7cf;--c5:#f4d98b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 "Source Sans 3","Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(20px,4vw)}
+h1,h2,h3,h4,p,dl,dd,ul,ol{margin:0}
+h1,h2,.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,36px)}h3{font-size:19px;font-weight:600;line-height:1.3}h4{font-size:17px;font-weight:600}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:var(--c1)}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #256abf;outline-offset:2px}
+button,select{font:inherit;color:inherit}
+.soft{color:var(--soft)}.sm{font-size:16px}.scroll{overflow-x:auto}
+.sec{padding-block:clamp(48px,6.5vw,84px)}.wash{background:var(--wash)}
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px 56px;align-items:end;margin-bottom:32px}
+.navy{background:var(--ink);color:#fff}.navy .soft{color:#b9c6d6}.navy :focus-visible{outline-color:#fff}
+.k0{background:var(--c0);color:#fff}.k1{background:var(--c1);color:var(--ink)}.k2{background:var(--c2);color:var(--ink)}.k3{background:var(--c3);color:#fff}.k4{background:var(--c4);color:var(--ink)}.k5{background:var(--c5);color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px}.key span{display:inline-flex;align-items:center;gap:8px}.key i,.tag i{width:14px;height:14px;flex:none}
+.pj{position:relative;display:block;height:100%;border:0;border-radius:0;padding:0;margin:0;cursor:pointer;text-align:left;overflow:hidden;font-size:15px;line-height:1.25;min-width:1.5px;flex-shrink:1;flex-basis:0}
+.pj span{position:absolute;left:10px;top:9px;white-space:nowrap}.pj span.no{visibility:hidden}.pj b{display:block;font-weight:600}
+.pj:hover,.bar .pj[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:54px;display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:400}details[open] summary::after{content:"\2013"}
+details ul{padding:0 0 22px 20px;max-width:46em}details li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums;margin-bottom:22px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}th{color:var(--soft)}
+.num th:not(:first-child),.num td:not(:first-child),.r{text-align:right}
+.seg{display:flex;flex-wrap:wrap}.seg button{background:#fff;border:1px solid #b8c3d1;margin:0 -1px -1px 0;min-height:44px;padding:0 16px;font-size:17px;cursor:pointer}
+.seg button:hover{background:var(--pale)}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dash{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px 56px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}.figs .serif{font-size:clamp(38px,4.6vw,50px);color:var(--blue);line-height:1.1;margin-bottom:6px}
+@media(max-width:860px){.lead,.dash{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.figs{grid-template-columns:minmax(0,1fr);gap:22px}.pj{font-size:14px}.pj span{left:7px;top:7px}.seg button{padding:0 12px;font-size:16px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left}.stack td:first-child{font-weight:600}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top nav{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding-block:12px;font-size:17px}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:2px solid transparent}
+.top a:hover{border-color:var(--c1)}.top a[aria-current]{border-color:var(--blue);font-weight:600}
+.top a:first-child{font:600 21px "Source Serif 4",Georgia,serif;margin-right:auto;border:0}
+@media(max-width:860px){.top a:first-child{width:100%}.top nav{column-gap:18px}}
+</style>
+<header class="top"><div class="in"><nav aria-label="Main"><a href="#home">Jacob George</a><a href="#chip-projects">Chip projects</a><a href="#india-germany-trade">Trade</a><a href="#dollar">Dollar</a><a href="#policing-in-brazil">Policing</a><a href="#more-research">More research</a><a href="#experience">Experience</a><a href="#contact" id="toContact">Contact</a></nav></div></header>
+
+<main>
+<!-- HOME -->
+<div class="view" data-v="home">
+<style>
+.hero{padding-block:clamp(44px,6.5vw,84px)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 56px;align-items:end}
+.who p{font-size:19px}.who p+p{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 22px}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px;padding-block:clamp(36px,5vw,60px) 14px}.cap .serif{font-size:clamp(20px,2.4vw,24px);line-height:1.25}
+.strip{display:flex;gap:2px;height:clamp(130px,17vw,200px)}
+.navy .pj:hover{box-shadow:inset 0 0 0 3px #fff}
+.work{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px 48px;align-items:center;padding-block:30px;border-top:1px solid var(--line);text-decoration:none}
+.work:last-of-type{border-bottom:1px solid var(--line)}.work:hover .serif{text-decoration:underline;text-decoration-color:var(--c1);text-decoration-thickness:2px}
+.work svg{display:block;width:100%;max-width:240px;height:auto}.work .serif{font-size:25px;margin-bottom:6px}.work>span{color:var(--blue);font-weight:600}
+@media(max-width:760px){.who,.work{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="navy">
+  <div class="in hero" style="padding-bottom:0">
+    <div class="who">
+      <h1>Trade and economic policy, with India and Asia in focus</h1>
+      <div><p>I'm a Master in Public Policy candidate and Li Ka Shing Scholar at the Lee Kuan Yew School of Public Policy, NUS. Before that I spent more than three years at Invest India, the Government of India's investment promotion agency.</p>
+      <p><a href="https://www.linkedin.com/in/jacob-george-240492188/">LinkedIn</a><a href="mailto:jacob.george@u.nus.edu">Email</a><a href="https://open.spotify.com/episode/1jDBi7pvs3N1M033koP90D">Podcast</a></p></div>
+    </div>
+    <div class="cap"><p class="serif">What happened to $215 billion of foreign chip investment</p><p class="soft sm">36 projects, status at 30 September 2026</p></div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="in" style="padding-block:16px 28px"><div class="key" id="stripKey"></div></div>
+</section>
+<section class="sec"><div class="in">
+  <h2 style="margin-bottom:28px">Work</h2>
+  <a class="work" href="#chip-projects"><svg viewBox="0 0 240 90" aria-hidden="true"><path d="M4 76h44V60h44V44h44V28h44V12h52v74H4z" fill="#e4ecf7"/><path d="M4 74h44M48 58h44M92 42h44M136 26h44M180 10h52" stroke="#1c5cab" stroke-width="5"/></svg>
+    <div><p class="serif">Beyond Subsidies</p><p>When do investment incentives turn announced chip projects into production? Evidence from 36 foreign projects in four countries.</p></div><span>Open</span></a>
+  <a class="work" href="#india-germany-trade"><svg viewBox="0 0 240 90" aria-hidden="true"><path d="M4 41 30 30 55 11 81 48 107 64 133 45 159 41 185 20 210 23 236 31" fill="none" stroke="#14202e" stroke-width="4" stroke-linejoin="round"/><path d="M4 73 30 69 55 61 81 61 107 65 133 51 159 51 185 46 210 43 236 27" fill="none" stroke="#1c5cab" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div><p class="serif">India and Germany's automotive trade</p><p>In 2025, India sold Germany more vehicle parts than it bought, for the first time in ten years of data.</p></div><span>Open</span></a>
+  <a class="work" href="#dollar"><svg viewBox="0 0 240 90" aria-hidden="true"><g fill="#86b6ef"><path d="M0 80h11v-6H0zM15 80h11V45H15zM30 80h11V39H30zM45 80h11V34H45zM60 80h11V36H60zM75 80h11V38H75zM90 80h11V51H90zM105 80h11V53h-11zM120 80h11V32h-11zM135 80h11V36h-11zM150 80h11V62h-11zM165 80h11V47h-11z"/></g><path d="M180 80h11V2h-11zM195 80h11V4h-11zM210 80h11V1h-11zM225 80h11V18h-11z" fill="#1c5cab"/></svg>
+    <div><p class="serif">The dollar as a weapon</p><p>Every sanction borrows from the trust that makes the dollar useful. An essay on who pays, and why central banks are buying gold.</p></div><span>Open</span></a>
+  <a class="work" href="#policing-in-brazil"><svg viewBox="0 0 240 90" aria-hidden="true"><path d="M0 14h240v24H0zM0 52h240v24H0z" fill="#e4ecf7"/><path d="M0 14h133v24H0z" fill="#86b6ef"/><path d="M0 52h197v24H0z" fill="#1c5cab"/></svg>
+    <div><p class="serif">Police violence in Brazil</p><p>Black Brazilians are 55.5% of the population and 82% of those killed by police. An essay on why the incentives have to change before the rules can work.</p></div><span>Open</span></a>
+  <p style="margin-top:32px">There is also a white paper on Cambodia's garment sector and a podcast in <a href="#more-research">more research</a>.</p>
+</div></section>
+</div>
+
+<!-- CHIP PROJECTS -->
+<div class="view" data-v="chip-projects" hidden>
+<style>
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding-block:clamp(36px,5vw,56px)}
+.cover .serif{font-weight:400;font-size:clamp(22px,2.7vw,28px);line-height:1.3;color:#d5e3f5;margin-block:18px 26px}
+.ladder{display:block;width:100%;height:auto;max-width:560px;justify-self:end}.ladder text{font:600 16px "Source Sans 3",sans-serif;text-anchor:middle;fill:#fff}.ladder .d{fill:#14202e}
+.pairs{display:grid;gap:2px}
+.pair{display:grid;grid-template-columns:7.5em repeat(2,minmax(0,1fr)) minmax(0,.85fr);gap:2px}
+.pair>*{padding:20px 22px;background:var(--wash)}.pair>h3{color:var(--blue);background:none;padding-left:0}.pair p{font-size:16px;margin-top:10px}.pair .miss{background:#fdeeea}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:center}
+.pill{font-size:15px;font-weight:600;padding:2px 11px;border-radius:4px}
+.tiles{display:grid;grid-template-columns:repeat(4,auto);gap:2px;margin-top:12px;font-size:14px;font-weight:600;text-align:center}.tiles span{padding:3px 0}
+.P{background:var(--c0);color:#fff}.W{background:var(--c4)}.A{background:var(--c3);color:#fff}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:end;margin-bottom:26px}.ctl p{font-size:16px;color:var(--soft);margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:17px;cursor:pointer}.chk input{width:20px;height:20px;margin:0;accent-color:var(--blue);flex:none}
+.row{margin-bottom:22px}.row>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;margin-bottom:6px}.bar{display:flex;gap:2px;height:58px}
+.say{font-size:19px;margin-bottom:24px}
+.one{background:#fff;border:1px solid var(--line);padding:clamp(18px,2.4vw,28px)}.one .serif{font-size:25px;margin:8px 0 12px}
+.one dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);gap:7px 14px;font-size:17px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.one dt{color:var(--soft)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.pick{width:100%;min-height:46px;border:1px solid #b8c3d1;border-radius:0;background:#fff;padding:0 10px;font-size:17px;margin:6px 0 20px}
+.sub{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 48px;padding-block:22px;border-top:1px solid var(--line)}
+.hb{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:16px;line-height:1.25;margin-bottom:6px}.hb i{display:block;height:20px;border-radius:0 3px 3px 0}.hb b{font-weight:600;font-variant-numeric:tabular-nums}
+.cond{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px;margin-bottom:40px;font-size:17px}
+.halves{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 56px;align-items:start}
+.grid{display:grid;grid-template-columns:6em repeat(6,minmax(0,1fr));font-size:16px;line-height:1.25}
+.grid>*{border-top:1px solid var(--line);padding:10px 4px 10px 0}.grid>:nth-child(-n+7){border:0;color:var(--soft);align-self:end}
+.dots{display:flex;flex-wrap:wrap;gap:6px;align-content:center;min-height:50px}
+.dot{width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer}.dot:hover,.dot[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.gap{margin-bottom:18px}.gap div{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:10px;align-items:center;font-size:15px;line-height:1.2;margin-top:4px}.gap i{display:block;height:16px;border-radius:0 3px 3px 0}
+.mx{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);gap:2px}.mx>*{padding:18px}.mx>h4{padding:0 18px 8px}.mx>h3{padding-left:0}
+.mx .y{background:var(--pale)}.mx .z{background:#fdeeea}.mx p{font-weight:600;margin-bottom:10px}.mx ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.mx li{font-size:15px;font-weight:600;padding:3px 10px;border-radius:4px}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.15fr);gap:2px}.gates>*{padding:22px 20px;background:rgb(255 255 255/.08)}.gates p{font-size:16px;margin-top:10px}.gates .last{background:var(--blue)}.gates h3{font:600 21px/1.2 "Source Serif 4",Georgia,serif}
+.gates ul{padding-left:18px;font-size:16px;margin-top:10px}.gates li{margin-bottom:6px}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.ab h3{margin-bottom:6px}.ab p+p{margin-top:10px}
+math{font-size:1.15em}
+@media(max-width:1000px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair>h3,.pair .miss{grid-column:1/-1}.pair>h3{padding:18px 0 6px}.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates .last{grid-column:1/-1}}
+@media(max-width:860px){.cover,.halves,.sub{grid-template-columns:minmax(0,1fr)}.ladder{justify-self:start}.ladder text{font-size:20px}.cond{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.pair,.ab,.gates{grid-template-columns:minmax(0,1fr)}.mx{grid-template-columns:minmax(0,1fr)}.mx>h4{display:none}.mx>h3{padding:16px 0 4px}.mx .y::before{content:"Region already makes this";display:block;color:var(--soft);font-size:16px}.mx .z::before{content:"Region does not";display:block;color:var(--soft);font-size:16px}
+.grid{grid-template-columns:3.6em repeat(4,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1.1fr);font-size:13px}.dot{width:22px;height:22px}.hb{grid-template-columns:minmax(0,1fr) 3em}.hb span{grid-column:1/-1}}
+</style>
+<section class="navy"><div class="in cover">
+  <div><h1 style="font-size:clamp(42px,6vw,60px)">Beyond Subsidies</h1><p class="serif">When do investment incentives turn announced semiconductor projects into production?</p>
+  <p>36 incentive-linked foreign projects in the United States, Germany, India and Malaysia, tracked rung by rung to 30 September 2026.</p>
+  <p class="soft sm" style="margin-top:14px">Research, dataset and analysis by Jacob George. Prepared for a group assignment at the Lee Kuan Yew School, 2026.</p></div>
+  <svg class="ladder" id="ladder" viewBox="0 0 560 400" role="img" aria-label="A staircase of five steps: announced, incentive awarded, construction, tools installed, commercial production"></svg>
+</div></section>
+<section class="sec"><div class="in">
+  <h2 style="margin-bottom:30px">Money did not substitute for missing fundamentals</h2>
+  <div class="figs">
+    <div><p class="serif">65%</p><p>of the $215 billion announced has broken ground. The rest is paused, cancelled or cannot be verified.</p></div>
+    <div><p class="serif">84%</p><p>of the money that stalled is two projects: Intel in Magdeburg and Vedanta-Foxconn in Gujarat.</p></div>
+    <div><p class="serif">0 of 9</p><p>projects that lacked a basic condition, and are old enough to judge, are on track.</p></div>
+  </div>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="in">
+  <div class="lead"><h2>Same country, same rules, opposite outcomes</h2><p class="soft">Governments are competing hard. The US has set aside $39 billion for chip factories and India about Rs 2 trillion. Yet in each pair below, the project that stalled or slipped lacked something its peer had.</p></div>
+  <div class="pairs" id="pairs"></div>
+  <div class="key" style="margin-top:16px"><span><i class="P"></i>In place when announced</span><span><i class="W"></i>Weak</span><span><i class="A"></i>Absent</span></div>
+</div></section>
+<section class="sec wash"><div class="in">
+  <div class="lead"><h2>The US has broken ground on 91% of its foreign chip investment. India is at 15%.</h2><p class="soft">An announced factory adds no capital or technology until it is built and running. Explore every project by country, type of plant, investor or award.</p></div>
+  <div class="ctl">
+    <div><p id="l1">Group by</p><div class="seg" id="by" role="group" aria-labelledby="l1"></div></div>
+    <div><p id="l2">Size by</p><div class="seg" id="mode" role="group" aria-labelledby="l2"></div></div>
+    <label class="chk"><input type="checkbox" id="jv">Add 3 proposed Indian ventures</label>
+  </div>
+  <div class="dash">
+    <div><p class="say" id="say" aria-live="polite"></p><div id="rows"></div><div class="key" id="rowKey"></div><p class="soft sm" id="und" style="margin-top:10px"></p></div>
+    <div class="one" id="panel"><label class="sm soft" for="pick">Pick a project, or select any block</label><select class="pick" id="pick"></select><div id="one" aria-live="polite"></div></div>
+  </div>
+</div></section>
+<section class="sec"><div class="in">
+  <div class="lead"><h2>Subsidy size does not sort winners from losers</h2><p class="soft">Public support as a share of announced investment. Compare within a country only, because grants, approvals and published rules are not like for like.</p></div>
+  <div id="subs"></div>
+  <div class="key ok" style="margin-top:18px"></div>
+  <p class="soft sm" style="margin-top:10px">Malaysia does not publish support for individual projects, so it cannot be shown. US tax credits are excluded.</p>
+</div></section>
+<section class="sec" style="padding-top:0"><div class="in">
+  <div class="lead"><h2>Every project on track had all four conditions when it was announced</h2><p class="soft">23 projects had enough evidence to score, using only what was known at the time of the announcement.</p></div>
+  <div class="cond">
+    <div><h4>Demand</h4><p class="soft">A named customer, or the investor's own product line.</p></div>
+    <div><h4>Technology</h4><p class="soft">The investor or a partner already runs the process at volume.</p></div>
+    <div><h4>Ecosystem</h4><p class="soft">The host region already produces at that stage.</p></div>
+    <div><h4>Investor</h4><p class="soft">An established producer that can fund its own share.</p></div>
+  </div>
+  <div class="halves">
+    <div><h3 style="margin-bottom:10px">Outcome by number of conditions in place</h3><div class="grid" id="grid"></div><p class="sm" id="dotSay" aria-live="polite" style="margin-top:14px;min-height:3em">Select a dot to see the project.</p></div>
+    <div><h3 style="margin-bottom:14px">Share later paused or cancelled</h3><div id="gaps"></div></div>
+  </div>
+  <p class="soft" style="margin-top:28px;max-width:46em">This is a useful screen, not proof of cause. Every project with all four was also on the investor's own site or in an established cluster, and conditions tend to go missing together. One exception stands out: Infineon's second Kulim phase had all four and was still paused when demand fell.</p>
+</div></section>
+<section class="sec wash"><div class="in">
+  <div class="lead"><h2>Without a local ecosystem, packaging plants slipped but chip fabs were cancelled</h2><p class="soft">A chip fab needs suppliers, utilities and specialised skills already in place. Simpler plants got built while their surroundings caught up, but late.</p></div>
+  <div class="mx" id="mx"></div><div class="key ok" style="margin-top:18px"></div>
+</div></section>
+<section class="sec"><div class="in">
+  <div class="lead"><h2>Money is a tiebreaker, not a substitute</h2><p class="soft">The investor's decision can be written as a net present value. A subsidy only shrinks the first term.</p></div>
+  <div class="ab">
+    <div><div class="scroll" style="padding-block:6px 14px"><math display="block" style="text-align:left;width:max-content"><mrow><mi>NPV</mi><mo>=</mo><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><msub><mi>I</mi><mn>0</mn></msub><mo>+</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><mfrac><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>−</mo><msub><mi>C</mi><mi>t</mi></msub></mrow><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo>)</mo></mrow><mi>t</mi></msup></mfrac></mrow></math></div>
+    <p class="soft"><i>s</i> is public support as a share of the upfront cost <i>I</i>₀. <i>R</i> is revenue, which needs demand. <i>C</i> is operating cost, which depends on technology and ecosystem. <i>r</i> is the discount rate, which reflects risk and the investor's finances. <i>T</i> is the life of the plant.</p></div>
+    <div><h3>Not a substitute: supported</h3><p>If demand is missing or risk is high, no feasible subsidy fixes the project. Offers of 33% to 50% of cost did not rescue Intel in Magdeburg or Vedanta-Foxconn.</p>
+    <h3 style="margin-top:20px">Tiebreaker: consistent, not tested</h3><p>Where several sites look alike, support may decide between them. This data only covers announced projects, not the sites firms rejected, so it cannot show that.</p></div>
+  </div>
+</div></section>
+<section class="navy sec"><div class="in">
+  <h2 style="margin-bottom:26px">Screen first, pay second, and pay on milestones</h2>
+  <div class="gates">
+    <div><h3>Demand</h3><p>Who will buy the output? Ask for named customers, prepayments or the investor's own use.</p><p class="soft">Samsung's Taylor fab had no anchor customer for over three years.</p></div>
+    <div><h3>Technology</h3><p>Who has run this process at volume? Ask for an operator or equity partner that has.</p><p class="soft">3 of 6 projects without proven technology were cancelled.</p></div>
+    <div><h3>Ecosystem</h3><p>Does the region already make this stage? If not, start with the stage next to it.</p><p class="soft">All 3 chip fabs without one were cancelled.</p></div>
+    <div><h3>Investor</h3><p>Can the investor carry its share through a downturn? Stress-test the balance sheet.</p><p class="soft">4 of 8 weaker investors cancelled. Of 13 stronger ones, 1 paused.</p></div>
+    <div class="last"><h3>Then design the money</h3><ul><li>Pay on construction and production milestones</li><li>Share the upside</li><li>Publish awards and progress by project</li><li>Coordinate instead of outbidding</li></ul></div>
+  </div>
+  <p class="soft sm" style="margin-top:14px">The four gates rest on this project evidence. The money design draws on the literature and existing practice, and was not tested here.</p>
+  <div class="ab" style="margin-top:44px">
+    <div><h3>For India</h3><p>Semicon 2.0 already cuts fab support to 40% of eligible cost, from up to 50%, and sets entry thresholds on investor size and licensed technology. The missing gate is demand: I found no customer test in the published criteria. Milestone and clawback terms should be published with each approval.</p></div>
+    <div><h3>For Malaysia</h3><p>Projects on track are mostly established firms expanding inside existing clusters. Setbacks came mainly from demand. Publishing support by project would let it be assessed, and customer commitments should come before the next front-end cleanroom.</p></div>
+  </div>
+</div></section>
+<section class="sec"><div class="in">
+  <details><summary>All projects and sources</summary><div class="scroll"><table class="stack"><thead><tr><th>Project</th><th>Country</th><th class="r">US$ billion</th><th style="padding-left:24px">Status</th><th>Source</th></tr></thead><tbody id="tb1"></tbody></table></div></details>
+  <details><summary>Method and limits</summary><ul>
+    <li>The dataset holds 61 projects. 39 were announced by 30 September 2025 and linked to an incentive. 36 of those have at least 10% confirmed foreign ownership, and 23 had enough evidence to score.</li>
+    <li>Results are associations. Only announced projects are visible, so this does not measure what incentives caused.</li>
+    <li>The sample is small and uneven. Two projects hold 84% of the money that stalled.</li>
+    <li>"Broken ground" is a yes or no test. A multi-year commitment counts in full once construction starts, so TSMC's $65 billion counts as producing though one of its three fabs is.</li>
+    <li>"Not verified" means no accessible source confirmed the current status. Those 12 projects are not counted as failures.</li>
+    <li>Ten projects did not disclose their investment. They appear when blocks are sized by number of projects.</li>
+    <li>Support figures are awards, approvals, published rules or offers, not money paid.</li>
+    <li>One person scored the four conditions and already knew the outcomes. A blind second scoring is the next step.</li>
+    <li>Amounts use Federal Reserve exchange rates for 18 September 2026.</li></ul></details>
+  <details><summary>Literature</summary><ul>
+    <li>Bartik (2018), <a href="https://doi.org/10.17848/wp18-289">"But for" percentages for economic development incentives</a>. Incentives tip the location decision for 2% to 25% of firms that receive them.</li>
+    <li>Head, Ries and Swenson (1995), <a href="https://doi.org/10.1016/0022-1996(94)01351-R">Agglomeration benefits and location choice</a>. Foreign plants locate where industry already clusters.</li>
+    <li>Head, Ries and Swenson (1994), <a href="https://www.nber.org/papers/w4878">Attracting foreign manufacturing</a>. Rival promotion programmes largely offset one another.</li>
+    <li>James (2013), <a href="https://doi.org/10.2139/ssrn.2401905">Effectiveness of tax and non-tax incentives</a>. Fiscal incentives work least where the investment climate is poor.</li>
+    <li>Borensztein, De Gregorio and Lee (1998), <a href="https://doi.org/10.1016/S0022-1996(97)00033-0">How does foreign direct investment affect economic growth?</a></li>
+    <li>Juhász, Lane and Rodrik (2024), <a href="https://doi.org/10.1146/annurev-economics-081023-024638">The new economics of industrial policy</a>.</li>
+    <li>Bown and Wang (2024), <a href="https://doi.org/10.1257/jep.38.4.81">Semiconductors and modern industrial policy</a>.</li></ul></details>
+</div></section>
+</div>
+
+<!-- TRADE -->
+<div class="view" data-v="india-germany-trade" hidden>
+<style>
+.lg{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px;margin-bottom:8px}.lg span{display:inline-flex;align-items:center;gap:8px}.lg s{width:20px;height:3px}
+.plot{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.plot text{font:400 15px "Source Sans 3",sans-serif;fill:var(--soft);font-variant-numeric:tabular-nums}.plot text.val{fill:var(--ink);font-weight:600}
+.yr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.yr output{font:600 42px/1 "Source Serif 4",Georgia,serif}
+.yr div{display:flex}.yr button{width:46px;height:44px;border:1px solid #b8c3d1;margin-left:-1px;background:#fff;cursor:pointer;font-size:19px}.yr button:disabled{color:#a9b3bf;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}.two div{background:var(--wash);padding:14px 16px}
+.two dt{font-size:16px;color:var(--soft)}.two dd{font:600 29px/1.25 "Source Serif 4",Georgia,serif}
+.bal{padding-block:14px 4px}#math .scroll{padding-block:10px}#note{border-top:1px solid var(--line);margin-top:12px;padding-top:18px}
+</style>
+<section class="navy"><div class="in hero"><div class="who"><h1>In 2025, India sold Germany more vehicle parts than it bought</h1><div><p>That had not happened in any of the previous nine years. In 2016 Germany's parts exports were more than twice India's.</p><p class="soft" style="font-size:16px">Trade policy paper by Jacob George, Lee Kuan Yew School, September 2026</p></div></div></div></section>
+<section class="sec"><div class="in">
+  <p style="margin-bottom:14px">Pick a product, then a year, to see where trade runs both ways.</p>
+  <div class="seg" id="prod" role="group" aria-label="Product" style="margin-bottom:32px"></div>
+  <div class="dash">
+    <div>
+      <h3 id="t1"></h3><div class="lg"><span><s style="background:var(--c0)"></s>India to Germany</span><span><s style="background:var(--ink)"></s>Germany to India</span><span class="soft">US$ million</span></div>
+      <svg class="plot" id="flow" height="290" role="img" aria-labelledby="t1"></svg>
+      <h3 id="t2" style="margin-top:32px">How two-way is the trade?</h3><p class="soft sm" style="margin-bottom:8px">Grubel–Lloyd index: 0 is all one way, 1 is perfectly balanced</p>
+      <svg class="plot" id="index" height="170" role="img" aria-labelledby="t2"></svg>
+    </div>
+    <div>
+      <div class="yr"><output id="yr" aria-live="polite"></output><div><button id="prev" aria-label="Previous year">←</button><button id="next" aria-label="Next year">→</button></div></div>
+      <dl class="two"><div><dt>India to Germany</dt><dd id="vx"></dd></div><div><dt>Germany to India</dt><dd id="vm"></dd></div></dl>
+      <p class="bal" id="bal"></p><div id="math"></div><p id="note"></p>
+    </div>
+  </div>
+  <div style="margin-top:44px">
+  <details><summary>See the numbers as a table</summary><div class="scroll"><table class="num"><thead><tr><th>Year</th><th>India to Germany</th><th>Germany to India</th><th>Index</th></tr></thead><tbody id="tb2"></tbody></table></div></details>
+  <details><summary>Method and limits</summary><ul>
+    <li>Annual values from UN Comtrade, retrieved in September 2026, in current US dollars. Each flow is what the exporting country reported, so both sides are valued before freight and insurance.</li>
+    <li>Six four-digit HS headings are covered: 8703, 8708, 8409, 8408, 8407 and 8711. Trucks, tractors, buses, bodies and chassis are left out.</li>
+    <li>The all-products index weights each heading by its trade, so a surplus in one product does not cancel a deficit in another. Totals were added before rounding, so they can differ from the sum of the products by $0.2 million.</li>
+    <li>HS 8708 runs from brake pads to transmission control units. A balanced total can hide lower-value parts going one way and higher-value parts coming back, so the index shows overlap in trade, not equal capability.</li>
+    <li>The index is unreliable where flows are small, as with petrol engines and motorcycles. A rising index can also come from one side shrinking.</li></ul></details></div>
+</div></section>
+</div>
+
+<!-- DOLLAR -->
+<div class="view" data-v="dollar" hidden>
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;counter-reset:n}
+.flow>div{padding:22px 20px 24px;background:var(--pale)}.flow>div:nth-child(2){background:#c5d9f4}.flow>div:nth-child(3){background:var(--c1)}.flow>div:nth-child(4){background:var(--blue);color:#fff}
+.flow h3{font:600 21px/1.2 "Source Serif 4",Georgia,serif;margin-bottom:8px}.flow p{font-size:17px}
+.loopw{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:center}
+.loop{display:block;width:100%;height:auto;max-width:600px}.loop text{font:600 17px "Source Sans 3",sans-serif;text-anchor:middle;fill:#fff}
+.gold{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(2px,.7vw,8px);align-items:end;height:290px;border-bottom:1px solid var(--ink)}
+.gold div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:15px;font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums}.gold i{display:block;background:var(--c1);border-radius:3px 3px 0 0}.gold .hi i{background:var(--c0)}
+.goldy{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(2px,.7vw,8px);font-size:15px;text-align:center;color:var(--soft);padding-top:6px}
+.gold .z{visibility:hidden}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.loopw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}.gold{height:220px;font-size:13px}.goldy{font-size:13px}.goldy span:nth-child(3n+2),.goldy span:nth-child(3n){visibility:hidden}.gold .z2{visibility:hidden}.loop text{font-size:22px}}
+</style>
+<section class="navy"><div class="in hero"><div class="who"><h1>Using the dollar as a weapon wears down what makes it useful</h1><div><p>What does it cost the global economy when the United States turns its control of dollar payments into a tool of foreign policy?</p><p class="soft" style="font-size:16px">"The Weaponisation of the Dollar", essay by Jacob George, 2026</p></div></div></div></section>
+<section class="sec"><div class="in"><div class="figs">
+  <div><p class="serif">57%</p><p>of the world's foreign exchange reserves are held in dollars.</p></div>
+  <div><p class="serif">89%</p><p>of currency trades have the dollar on one side.</p></div>
+  <div><p class="serif">$300bn</p><p>of Russian central bank reserves were frozen in 2022, the first time a major economy lost access to its own foreign assets this way.</p></div>
+</div></div></section>
+<section class="sec wash"><div class="in">
+  <div class="lead"><h2>How a payment system becomes a chokepoint</h2><p class="soft">Washington does not need to police every transaction. Each bank in the chain has its own reason to comply.</p></div>
+  <div class="flow">
+    <div><h3>Dollars clear in the US</h3><p>Almost any cross-border dollar payment passes through US correspondent banks, on the Fedwire and CHIPS systems.</p></div>
+    <div><h3>US law reaches them</h3><p>A 1977 emergency powers act lets the President freeze foreign assets. Section 311 of the Patriot Act can cut a foreign bank off.</p></div>
+    <div><h3>No bank can risk it</h3><p>Losing dollar access is close to a death sentence for an international bank, and for others that keep dealing with it.</p></div>
+    <div><h3>Banks go further than asked</h3><p>They drop whole regions and types of client in advance, so countries that were never sanctioned pay too.</p></div>
+  </div>
+</div></section>
+<section class="sec"><div class="in">
+  <div class="lead"><h2>The costs land at three levels</h2><p class="soft">For Kindleberger, an open economy needs a leader that supplies public goods. Dollar access on conditions is no longer a public good. It is a club.</p></div>
+  <div class="figs" style="gap:28px 48px">
+    <div><h3 style="margin-bottom:8px">Sanctioned states</h3><p>Trade finance dries up, the currency falls and imports shrink. Russia lost both its stock of reserves and the payment channels that keep trade flowing.</p></div>
+    <div><h3 style="margin-bottom:8px">Everyone else</h3><p>Secondary sanctions put compliance costs on firms with no US link. The IMF puts the cost of fragmented trade at between 0.2% and 7% of global output.</p></div>
+    <div><h3 style="margin-bottom:8px">The United States</h3><p>Fewer willing holders of its debt means dearer borrowing, at the moment its public finances rely on cheap borrowing most.</p></div>
+  </div>
+</div></section>
+<section class="navy sec"><div class="in"><div class="loopw">
+  <svg class="loop" id="loop" viewBox="0 0 600 500" role="img" aria-label="A loop: dollar used as a weapon, reserves move elsewhere, fewer buyers of US debt, borrowing costs rise, safe-asset status weakens, and back to the start"></svg>
+  <div><h2 style="margin-bottom:18px">The loop that turns back on the US</h2><p>The Triffin dilemma says the country that supplies the world's safe asset must keep issuing more debt, which slowly undermines confidence in it. Sanctions speed this up from the demand side, by giving some of the biggest buyers a reason to leave.</p><p class="soft" style="margin-top:14px">Where the tipping point lies is contested, and it is unlikely to arrive gradually.</p></div>
+</div></div></section>
+<section class="sec"><div class="in">
+  <div class="lead"><h2>Central banks have doubled their gold buying since 2022</h2><p class="soft">Net purchases in tonnes a year. They averaged 473 from 2010 to 2021, then passed 1,000 three years running.</p></div>
+  <div class="gold" id="gold"></div><div class="goldy" id="goldy"></div>
+  <div class="figs" style="margin-top:44px">
+    <div><h3 style="margin-bottom:8px">It is insurance, not an exit</h3><p>Gold rose from 9% of international reserves in 2008 to 16% in 2024. China, Russia and Türkiye made up 64% of the buying. Yet countries buying gold in 2022 and 2023 were also more likely to buy US assets.</p></div>
+    <div><h3 style="margin-bottom:8px">New payment rails are small</h3><p>China's CIPS, the mBridge project and India's UPI all sit outside dollar clearing. In 2023 about 1.5% of imports in an IMF dataset were invoiced in renminbi.</p></div>
+    <div><h3 style="margin-bottom:8px">Nothing replaces the dollar yet</h3><p>The euro lacks a single deep pool of safe debt, the renminbi has capital controls and gold is hard to spend. The system is cracking along its edges, not breaking apart.</p></div>
+  </div>
+</div></section>
+<section class="sec wash"><div class="in"><div class="lead" style="margin:0;align-items:start"><h2>What follows</h2><p style="font-size:19px">If the dollar's role as a public good can't be credibly restored, pressure will grow on the IMF and others to build a financial safety net that depends less on the political choices of one country.</p></div></div></section>
+<section class="sec"><div class="in"><details><summary>Sources</summary><ul>
+  <li>Reserves: <a href="https://data.imf.org/en/news/imf%20data%20brief%20july%20">IMF, currency composition of reserves</a>, first quarter of 2026. Currency trades: <a href="https://www.bis.org/statistics/rpfx25_fx.htm">BIS triennial survey</a>, April 2025. Both are more recent than the figures in the essay.</li>
+  <li>Farrell and Newman (2019), <a href="https://doi.org/10.1162/isec_a_00351">Weaponized interdependence</a>. Kindleberger (1973), The World in Depression.</li>
+  <li>Mulder (2025), <a href="https://www.hinrichfoundation.com">The convergence of political risk, economic coercion, and de-dollarization</a>, Hinrich Foundation, for the Russian reserves.</li>
+  <li>US Treasury (2011), <a href="https://home.treasury.gov/news/press-releases/tg1056">Section 311 of the Patriot Act</a>. Elsea (2019), <a href="https://sgp.fas.org/crs/natsec/R45618.pdf">The International Emergency Economic Powers Act</a>.</li>
+  <li>Ennis and Li (2023), <a href="https://doi.org/10.1080/09692290.2023.2267051">Secondary effects of financial sanctions</a>, on banks doing more than the law requires.</li>
+  <li>Bianchi and Sosa-Padilla (2023), <a href="https://doi.org/10.3386/w31024">International sanctions and dollar dominance</a>.</li>
+  <li>Aiyar, Ilyina and others (2023), <a href="https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2023/01/11/Geo-Economic-Fragmentation-and-the-Future-of-Multilateralism-527266">Geoeconomic fragmentation and the future of multilateralism</a>. The 0.2% to 7% range is for trade fragmentation.</li>
+  <li>Weiss (2025), <a href="https://doi.org/10.17016/IFDP.2025.1420">De-dollarization? Diversification?</a>, Federal Reserve, for gold's share and who bought it.</li>
+  <li>World Gold Council (2026), <a href="https://www.gold.org/sites/default/files/downloads/2026-01/GDT-Full-Year-2025-Central-Banks.pdf">Gold Demand Trends 2025</a>. The 2010–21 average, 2024 and 2025 are as published. Other years are read from its chart and are approximate.</li>
+  <li>Boz and others (2025), <a href="https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025178-source-pdf.pdf">Patterns of invoicing currency in global trade</a>, IMF. Eichengreen (2022), <a href="https://www.csis.org/analysis/sanctions-swift-and-chinas-cross-border-interbank-payments-system">Sanctions, SWIFT, and China's payments system</a>.</li></ul></details></div></section>
+</div>
+
+<!-- POLICING -->
+<div class="view" data-v="policing-in-brazil" hidden>
+<style>
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 56px}.cmp h3{margin-bottom:14px}
+.cb{margin-bottom:14px}.cb p{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}.cb b{font-weight:600}.cb i{display:block;height:30px}
+.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}.args .serif{font-size:22px;margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-items:end}.steps>div{padding:24px 22px}.steps>div:nth-child(1){background:#2d4560}.steps>div:nth-child(2){background:#256abf;padding-top:56px}.steps>div:nth-child(3){background:var(--c1);color:var(--ink);padding-top:92px}
+.steps .serif{font-size:22px;margin-block:2px 10px}
+@media(max-width:760px){.cmp,.args,.steps{grid-template-columns:minmax(0,1fr)}.steps>div:nth-child(n){padding-top:24px}}
+</style>
+<section class="navy"><div class="in hero"><div class="who"><h1>Brazil's policing crisis is one of incentives, not rules</h1><div><p>Why police killings persist in Rio de Janeiro and São Paulo four decades after military rule, and in what order reform could work.</p><p class="soft" style="font-size:16px">"Militarisation of the State Against Citizens", essay by Jacob George, April 2026</p></div></div></div></section>
+<section class="sec"><div class="in">
+  <div class="figs">
+    <div><p class="serif">6,243</p><p>people killed in police operations in 2024, about 17 a day.</p></div>
+    <div><p class="serif">3.8 times</p><p>the risk for a Black Brazilian of dying in a police intervention, compared with a white Brazilian.</p></div>
+    <div><p class="serif">33 of 51</p><p>cases reviewed where forensic evidence contradicted the police account.</p></div>
+  </div>
+</div></section>
+<section class="sec wash"><div class="in"><div class="cmp">
+  <div><h3>Black Brazilians, as a share of</h3>
+    <div class="cb"><p><span>The population</span><b>55.5%</b></p><i style="width:55.5%;background:var(--c1)"></i></div>
+    <div class="cb"><p><span>People killed by police, 2024</span><b>82%</b></p><i style="width:82%;background:var(--c0)"></i></div></div>
+  <div><h3>Civilians killed for each officer killed</h3>
+    <div class="cb"><p><span>Level that signals probable abuse</span><b>10</b></p><i style="width:12.7%;background:var(--c1)"></i></div>
+    <div class="cb"><p><span>Rio de Janeiro, 2023</span><b>79</b></p><i style="width:100%;background:var(--c0)"></i></div></div>
+</div><p class="soft sm" style="margin-top:14px;max-width:46em">Black includes people recorded as preta or parda in Brazil's census. A newer yearbook, published after the essay, counts 6,602 police killings in 2025, the most on record.</p></div></section>
+<section class="sec"><div class="in">
+  <h2 style="margin-bottom:28px">Why the pattern reproduces itself</h2>
+  <div class="args">
+    <div><p class="serif">The state has not earned its monopoly on force</p><p>For Weber, legitimate force needs public belief, not only law. In many favelas armed groups govern instead, and the state has answered with more violence, not more legitimacy.</p></div>
+    <div><p class="serif">Officers make the policy</p><p>Lipsky shows how frontline discretion hardens into routine. Killings are presumed lawful on the officer's word, and colleagues investigate colleagues, so impunity becomes the output of the system.</p></div>
+    <div><p class="serif">Politics rewards it</p><p>In a 2016 survey 57% agreed that "a good criminal is a dead criminal". Police-backed candidates and unions form a near-veto on any reform that limits police autonomy.</p></div>
+  </div>
+</div></section>
+<section class="sec wash"><div class="in">
+  <div class="lead"><h2>Body cameras worked, until the commitment behind them weakened</h2><p class="soft">Technology added to an unchanged incentive structure gets absorbed by it.</p></div>
+  <div class="cmp"><div><p class="serif" style="font-size:44px;color:var(--blue)">51.8% fewer</p><p>deaths from police intervention where São Paulo's military police introduced cameras, and 71.8% fewer among Black victims.</p></div>
+  <div><p class="serif" style="font-size:44px;color:var(--blue)">154% more</p><p>deaths by police intervention in São Paulo between 2022 and 2024, as political support faded and prosecutors struggled to get footage.</p></div></div>
+</div></section>
+<section class="navy sec"><div class="in">
+  <h2 style="margin-bottom:26px">Reform has to come in sequence</h2>
+  <div class="steps">
+    <div><p>Short term</p><p class="serif">Body cameras with independent custody of the footage</p><p>Keep the evidence out of police control from the start.</p></div>
+    <div><p>Medium term</p><p class="serif">Forensic work separated from the police</p><p>The institution that fired the shot should not investigate it. Politically hard, but it leaves command structures alone.</p></div>
+    <div><p>Long term</p><p class="serif">Demilitarisation and proximity policing</p><p>The most direct answer to the legitimacy problem, and the one with no political path today.</p></div>
+  </div>
+</div></section>
+<section class="sec"><div class="in"><details><summary>Sources</summary><ul>
+  <li>Fórum Brasileiro de Segurança Pública, <a href="https://forumseguranca.org.br/publicacoes/anuario-brasileiro-de-seguranca-publica/">Brazilian yearbook of public security</a>, 2016, 2024 and 2025 editions, for killings, victims by race, the Rio ratio and the 2016 survey.</li>
+  <li>IBGE, <a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html">2022 census</a>.</li>
+  <li>Chevigny (1991), <a href="https://doi.org/10.1007/BF01098174">Police deadly force as social control</a>, for the 10 to 1 benchmark.</li>
+  <li>Amnesty International (2024), submission to the UN human rights office, for the 51 cases.</li>
+  <li>Fagundes, Monteiro, Piquet and Souza (2025), <a href="https://poverty-action.org/sites/default/files/2025-10/Body-Worn%20Cameras%20and%20Racial%20Disparities%20in%20Police%20%20Violence.pdf">Body-worn cameras and racial disparities in police violence</a>. The paper's standard method gives a smaller overall fall of 40.9%.</li>
+  <li>Omega Research Foundation (2025), <a href="https://omegaresearchfoundation.org/news/brazil-police-lethality-rises-in-sao-paulo-amid-declining-support-for-body-worn-cameras/">Police lethality rises in São Paulo</a>.</li>
+  <li>Costa (2011), <a href="https://doi.org/10.1177/0094582X10391631">Police brutality in Brazil: authoritarian legacy or institutional weakness?</a></li>
+  <li>Weber (1946), Politics as a vocation. Lipsky (2010), Street-level bureaucracy.</li></ul></details></div></section>
+</div>
+
+<!-- MORE RESEARCH -->
+<div class="view" data-v="more-research" hidden>
+<style>
+.li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 56px;padding-block:28px;border-top:1px solid var(--line)}.li:last-child{border-bottom:1px solid var(--line)}.li .serif{font-size:25px;line-height:1.2}.li p+p{margin-top:8px}
+@media(max-width:860px){.li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec"><div class="in"><h1 style="margin-bottom:36px">More research</h1>
+  <div class="li"><h2 class="serif">Cambodia's garment sector and US trade remedies</h2><div><p>How US duties aimed at Chinese subsidies could reach clothing made in Cambodia, and how exposed the sector is.</p><p class="soft sm">Policy memo and white paper, 2026</p></div></div>
+  <div class="li"><h2 class="serif"><a href="https://open.spotify.com/episode/1jDBi7pvs3N1M033koP90D">Oil, Insurance, and the Anatomy of a Supply Shock</a></h2><div><p>A podcast episode with Prof. Sasidaran Gopalan on what Operation Epic Fury means for the global economy, from inflation to shipping insurance.</p><p class="soft sm">The Speak Easy Podcast on Spotify, April 2026, 31 minutes</p></div></div>
+  <div class="li"><h2 class="serif"><a href="https://www.cbgaindia.org/wp-content/uploads/2019/02/Numbers-That-Count-An-Assessment-of-the-Union-Budgets-of-NDA-II.pdf">Numbers That Count: An Assessment of the Union Budgets of NDA II</a></h2><div><p>A published assessment of India's 2019–20 interim budget and the budgets before it. I contributed as a research intern.</p><p class="soft sm">Centre for Budget and Governance Accountability, February 2019</p></div></div>
+</div></section>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="view" data-v="experience" hidden>
+<style>
+.job{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:8px 56px;padding-block:28px;border-top:1px solid var(--line)}
+.job .when{font-weight:600;color:var(--blue);margin-bottom:4px}.job ul{padding-left:20px}.job li{margin-bottom:8px}.job li::marker{color:var(--c1)}.job li:last-child{margin-bottom:0}
+.grp{font-size:clamp(25px,3vw,30px);margin:60px 0 20px}.grp:first-of-type{margin-top:0}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px;border-top:1px solid var(--line);padding-top:28px}.edu h3{margin-bottom:8px}.edu p+p{margin-top:10px}
+@media(max-width:860px){.job,.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec"><div class="in">
+  <h1 style="margin-bottom:14px">Experience</h1>
+  <p style="font-size:19px;max-width:44em;margin-bottom:48px">More than three years inside the Government of India's investment promotion agency, working on trade, small-business schemes and AI policy, now building on that with graduate training in international economics.</p>
+  <h2 class="grp">Work</h2>
+  <div class="job"><div><p class="when">Jan to May 2027</p><h3>Teaching Assistant</h3><p class="soft">Lee Kuan Yew School of Public Policy, NUS, Singapore</p></div>
+    <ul><li>Upcoming role on Macroeconomics: US, China, India and the Global Economy (PP5547), taught by Prof. Alfred Schipke, Director of the NUS East Asian Institute.</li></ul></div>
+  <div class="job"><div><p class="when">Aug to Dec 2026</p><h3>Intern</h3><p class="soft">Global Finance &amp; Technology Network (GFTN), Singapore</p></div>
+    <ul><li>Supported the delivery of Singapore FinTech Festival 2026 and helped curate speaker sessions for the India Pavilion.</li><li class="soft">GFTN is a not-for-profit set up by the Monetary Authority of Singapore.</li></ul></div>
+  <div class="job"><div><p class="when">Apr 2024 to Jun 2025</p><h3>Assistant Manager, AI Team</h3><p class="soft">Invest India, New Delhi</p></div>
+    <ul><li>Trained more than 1,000 officials in AI use and responsible AI, including the Prime Minister's Office, the Cabinet Secretariat, 20+ ministries and diplomats from 10+ countries.</li>
+    <li>Helped build AI courses for iGOT Karmayogi, India's civil-service learning platform, with the Capacity Building Commission.</li>
+    <li>Co-designed the beta of iChat, a chatbot for investor questions on central and state policy, with Amazon Web Services, and tested its answers against what investors and internal teams needed.</li>
+    <li>Advised the Joint Secretary overseeing PM Gati Shakti, the national infrastructure planning platform, on using AI for predictive planning.</li>
+    <li>Worked with the Competition Commission of India on an on-premise AI legal research assistant, and with the Ministry of Labour and Employment on where AI could help.</li></ul></div>
+  <div class="job"><div><p class="when">Apr 2023 to Mar 2024</p><h3>Assistant Manager, One District One Product</h3><p class="soft">Invest India, New Delhi</p></div>
+    <ul><li>Led the evaluation of 28 state proposals as a Secretariat member for the Unity Mall Scheme 2023–24. 27 of 28 states won approval within one financial year.</li>
+    <li>Drafted an $84 million funding initiative to set up Unity Malls in Union Territories.</li>
+    <li>Set up an inter-ministerial committee of senior officials from 20+ ministries, and worked directly with the Secretary, Additional Secretary and Joint Secretary of the industry department (DPIIT).</li>
+    <li>Ran the full tender for the DPIIT pavilion at the Aatmanirbhar Bharat Utsav, from drafting to vendor selection.</li>
+    <li>Coordinated product research across 500+ districts, which shaped later support such as design training.</li>
+    <li>Organised a product showcase at India's mission in Geneva for ambassadors from 30+ countries.</li></ul></div>
+  <div class="job"><div><p class="when">Feb 2022 to Mar 2023</p><h3>Associate, One District One Product</h3><p class="soft">Invest India, New Delhi</p></div>
+    <ul><li>Negotiated an agreement with the Department of Posts to solve first- and last-mile delivery for sellers in remote districts.</li>
+    <li>Planned and launched a One District One Product storefront on the Government e-Marketplace, and opened it to G20 procurement. It grew to 500+ products from 30+ states and Union Territories.</li>
+    <li>Reviewed what was holding back PMFME, the national scheme for micro food enterprises. The recommendations led to changes in its guidelines.</li></ul></div>
+  <div class="job"><div><p class="when">Aug 2019 to Sep 2020</p><h3>Content Editor</h3><p class="soft">N-Sight Consulting Group, Gurugram</p></div>
+    <ul><li>Shaped the content strategy and editorial policy of Veto, a public-opinion app, through its launch.</li></ul></div>
+  <h2 class="grp">Internships</h2>
+  <div class="job"><div><p class="when">Dec 2018 to Jan 2019</p><h3>Research Intern</h3><p class="soft">Centre for Budget and Governance Accountability, New Delhi</p></div>
+    <ul><li>Contributed to <a href="https://www.cbgaindia.org/wp-content/uploads/2019/02/Numbers-That-Count-An-Assessment-of-the-Union-Budgets-of-NDA-II.pdf">Numbers That Count</a>, an assessment of the Union Budgets, under Executive Director Subrat Das.</li></ul></div>
+  <div class="job"><div><p class="when">Jun to Aug 2018</p><h3>Research Intern</h3><p class="soft">Centre for Budget and Governance Accountability, New Delhi</p></div>
+    <ul><li>Contributed to The Implications of Fiscal Rules for Budgetary Policies in India, a study of the country's fiscal responsibility law. It was presented at the Centre for Economic Studies and Planning, Jawaharlal Nehru University.</li></ul></div>
+  <div class="job"><div><p class="when">Jun to Jul 2017</p><h3>Editorial Intern</h3><p class="soft">CNN-News18 (formerly CNN-IBN), Noida</p></div>
+    <ul><li>Researched and transcribed for national politics coverage, and helped prepare questions for an interview with former Union minister Subramanian Swamy.</li></ul></div>
+  <h2 class="grp">Education</h2>
+  <div class="job"><div><p class="when">Aug 2025 to May 2027</p><h3>Master in Public Policy</h3><p class="soft">Lee Kuan Yew School of Public Policy, National University of Singapore</p></div>
+    <ul><li>Li Ka Shing Scholar, specialising in International Economic Policy.</li><li>GPA 4.54 out of 5 after three semesters. Dean's List, Semester 1, AY2026/27.</li><li>Courses include macroeconomics, global trade, economic diplomacy, public finance and quantitative methods.</li><li>Year-long team project on foreign assistance in Cambodia, in progress.</li></ul></div>
+  <div class="job"><div><p class="when">Aug 2016 to May 2019</p><h3>B.A. (Honours) History</h3><p class="soft">St. Stephen's College, University of Delhi</p></div>
+    <ul><li>First Division.</li><li>Debate tutor for the college debating society.</li></ul></div>
+  <h2 class="grp">Leadership and skills</h2>
+  <div class="edu">
+    <div><h3>Leadership</h3><p>President of the Speakeasy Society at the Lee Kuan Yew School.</p><p>Host of <a href="https://open.spotify.com/episode/1jDBi7pvs3N1M033koP90D">The Speak Easy Podcast</a> on geopolitics and economics.</p></div>
+    <div><h3>Methods and languages</h3><p>Stata, Python and Excel. Trade data analysis, proposal evaluation, procurement and policy writing.</p><p>English, Hindi and Malayalam.</p></div>
+    <div><h3>Certificates</h3><p>Career Essentials in Generative AI, Microsoft and LinkedIn, June 2024.</p><p>Master Microsoft Excel, LinkedIn Learning, February 2025.</p></div>
+  </div>
+</div></section>
+</div>
+</main>
+
+<style>
+footer{background:var(--blue);color:#fff;padding-block:clamp(40px,5.5vw,68px)}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 56px;align-items:end}
+footer a{text-decoration-color:#fff9;display:inline-flex;min-height:40px;align-items:center}footer :focus-visible{outline-color:#fff}
+@media(max-width:760px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="foot"><div class="in">
+  <div><h2 style="margin-bottom:12px">Get in touch</h2><p style="max-width:32em">I finish at NUS in May 2027 and am looking for roles in economic research, trade and investment policy, and policy consulting.</p></div>
+  <div style="display:grid;justify-items:start;font-size:20px"><a href="mailto:jacob.george@u.nus.edu">jacob.george@u.nus.edu</a><a href="mailto:jacob.geo14@gmail.com">jacob.geo14@gmail.com</a><a href="https://www.linkedin.com/in/jacob-george-240492188/">LinkedIn</a></div>
+</div></footer>
+
+<script>
+const $=i=>document.getElementById(i);
+{ // Staircase illustration
+const L=[['Announced'],['Incentive','awarded'],['Construction'],['Tools','installed'],['Commercial','production']],C=['#2d4560','#335b88','#2f6db5','#5b95dc','#a9ccf6'];
+let s='<defs>'+C.map((c,i)=>`<linearGradient id="g${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c}" stop-opacity=".62"/><stop offset="1" stop-color="${c}" stop-opacity=".04"/></linearGradient><linearGradient id="h${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c}" stop-opacity=".36"/><stop offset="1" stop-color="${c}" stop-opacity=".02"/></linearGradient>`).join('')+'</defs>';
+for(let i=4;i>=0;i--){const x=98+i*91,y=312-i*66,w=92,h=42;
+ s+=`<path d="M${x-w} ${y}L${x} ${y+h}V400H${x-w}Z" fill="#14202e"/><path d="M${x+w} ${y}L${x} ${y+h}V400H${x+w}Z" fill="#14202e"/><path d="M${x-w} ${y}L${x} ${y+h}V400H${x-w}Z" fill="url(#g${i})"/><path d="M${x+w} ${y}L${x} ${y+h}V400H${x+w}Z" fill="url(#h${i})"/><path d="M${x} ${y-h}L${x+w} ${y}L${x} ${y+h}L${x-w} ${y}Z" fill="${C[i]}" stroke="#cfe2fb" stroke-opacity=".5"/>`+L[i].map((t,j)=>`<text class="${i>3?'d':''}" x="${x}" y="${y+6+(j-(L[i].length-1)/2)*19}">${t}</text>`).join('')}
+$('ladder').innerHTML=s;
+}
+{ // Dollar page: gold bars (tonnes, World Gold Council) and the feedback loop
+const T=[79,481,569,629,601,580,395,379,656,605,255,450,1082,1051,1092,863];
+$('gold').innerHTML=T.map((v,i)=>`<div class="${i>11?'hi':''}"><span class="${[1,3,7,10,12,14,15].includes(i)?(i<12?'z2':''):'z'}">${v.toLocaleString('en')}</span><i style="height:${v/1092*86}%"></i></div>`).join('');
+$('goldy').innerHTML=T.map((v,i)=>`<span>’${10+i}</span>`).join('');
+const N=[['Dollar used','as a weapon'],['Reserves move','elsewhere'],['Fewer buyers','of US debt'],['Borrowing','costs rise'],['Safe-asset','status weakens']],F=['#b3261e','#335b88','#2f6db5','#2f6db5','#335b88'],cx=300,cy=252,R=178,pt=a=>[cx+R*1.12*Math.sin(a),cy-R*Math.cos(a)],A=Math.PI*2/5;
+let s='<defs><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86b6ef"/></marker></defs>';
+for(let i=0;i<5;i++){const w=i===0||i===4?[.52,.62]:[.46,.5],a=pt(i*A+(i===0?.55:i===2?.52:.4)),b=pt((i+1)*A-(i===4?.6:i===2?.56:.42));s+=`<path d="M${a.map(v=>v.toFixed(1))}A${R*1.12} ${R} 0 0 1 ${b.map(v=>v.toFixed(1))}" fill="none" stroke="#86b6ef" stroke-width="3" marker-end="url(#ar)"/>`}
+N.forEach((t,i)=>{const [x,y]=pt(i*A);s+=`<rect x="${x-88}" y="${y-36}" width="176" height="72" rx="6" fill="${F[i]}"/>`+t.map((l,j)=>`<text x="${x}" y="${y-4+j*22}">${l}</text>`).join('')});
+$('loop').innerHTML=s;
+}
+let toProject;
+{ // Chip projects. s: 0 producing, 1 broken ground, 2 paused, 3 cancelled, 4 not verified. k: demand, technology, ecosystem, investor. x: support as a share of investment
+const D=[{"id":"US-01","n":"TSMC Arizona","t":"TSMC Arizona, fabs 1 to 3","inv":"TSMC","home":"Taiwan","sup":"Up to $6.6bn in grants (10%), plus loans","w":"The first fab has been in volume production since late 2024. The second is due in the second half of 2027, later than its 2026 target. The third broke ground in April 2025.","c":"United States","reg":"East Asia","loc":"Phoenix, AZ","st":"Chip fabs","aw":"Final award or approval","cap":65,"s":0,"sl":"Producing","src":"https://www.nist.gov/news-events/news/2024/11/biden-harris-administration-announces-chips-incentives-award-tsmc-arizona","k":"PPPP","o":"Delayed / slow start","x":0.102},{"id":"US-03","n":"Samsung Taylor","t":"Samsung, Taylor and Austin","inv":"Samsung Electronics","home":"South Korea","sup":"$4.7bn federal grant (13%), plus $250m from Texas","w":"Prototype wafers began in September 2026, about three years late. Samsung had postponed equipment deliveries for lack of major customers until it signed Tesla in July 2025.","c":"United States","reg":"East Asia","loc":"Taylor & Austin, TX","st":"Chip fabs","aw":"Final award or approval","cap":37,"s":1,"sl":"Making samples or first output","src":"https://www.congress.gov/crs-product/R49031","k":"APPP","o":"Delayed / slow start","x":0.135},{"id":"US-04","n":"SK hynix Indiana","t":"SK hynix, memory packaging plant","inv":"SK hynix","home":"South Korea","sup":"$458m grant (12%), plus loans and state support","w":"Foundation work began in the first half of 2026, about two years after the announcement. Sources disagree on whether production starts in 2028 or 2029.","c":"United States","reg":"East Asia","loc":"West Lafayette, IN","st":"Packaging and testing","aw":"Final award or approval","cap":3.87,"s":1,"sl":"Under construction","src":"https://www.purdue.edu/newsroom/2026/Q3/sk-hynix-breaks-ground-on-4-billion-advanced-packaging-production-facility-in-purdue-research-park/","k":"PPWP","o":"Delayed / slow start","x":0.118},{"id":"US-05","n":"GlobalWafers","t":"GlobalWafers, silicon wafer plant","inv":"GlobalWafers","home":"Taiwan","sup":"$380m grant for the Texas plant (11%)","w":"The plant opened in May 2025, on schedule, and the company announced a further $4bn expansion.","c":"United States","reg":"East Asia","loc":"Sherman, TX; St. Peters, MO","st":"Materials","aw":"Final award or approval","cap":3.5,"s":0,"sl":"Producing","src":"https://www.sas-globalwafers.com/en/gwc_news_en_20250516/","k":"PPPP","o":"On track","x":0.109},{"id":"US-06","n":"GlobalFoundries","t":"GlobalFoundries, Malta expansion","inv":"GlobalFoundries (majority-owned by Mubadala)","home":"United Arab Emirates","sup":"$1.45bn grant (12.5%)","w":"The award was finalised in November 2024, but no construction start was found for the new fab.","c":"United States","reg":"Middle East & Israel","loc":"Malta, NY","st":"Chip fabs","aw":"Final award or approval","cap":11.6,"s":4,"sl":"Not verified","src":"https://www.nist.gov/chips/chips-program-office-awards","k":"PPPP","o":"Not verified","x":0.125},{"id":"US-07","n":"GF Vermont","t":"GlobalFoundries, Essex Junction","inv":"GlobalFoundries (majority-owned by Mubadala)","home":"United Arab Emirates","sup":"$125m grant","w":"The award is final, but no source confirmed the project’s current status.","c":"United States","reg":"Middle East & Israel","loc":"Essex Junction / Burlington, VT","st":"Chip fabs","aw":"Final award or approval","cap":0,"s":4,"sl":"Not verified","src":"https://www.nist.gov/chips/chips-program-office-awards"},{"id":"US-08","n":"Bosch California","t":"Bosch, Roseville silicon carbide fab","inv":"Robert Bosch","home":"Germany","sup":"$225m grant (11%)","w":"Sample production has started, with commercial production expected in 2026.","c":"United States","reg":"Europe","loc":"Roseville, CA","st":"Chip fabs","aw":"Final award or approval","cap":2,"s":1,"sl":"Making samples or first output","src":"https://www.nist.gov/news-events/news/2026/07/department-commerce-announces-direct-funding-agreement-bosch-225-million","k":"PPPP","o":"On track","x":0.113},{"id":"US-09","n":"Absolics","t":"Absolics, glass substrate plant","inv":"SKC","home":"South Korea","sup":"$75m grant (12.5%)","w":"The plant is built and making samples, but mass production has slipped about two and a half years while customers qualify the product.","c":"United States","reg":"East Asia","loc":"Covington, GA","st":"Materials","aw":"Final award or approval","cap":0.6,"s":1,"sl":"Making samples or first output","src":"https://www.tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined","k":"AWWW","o":"Delayed / slow start","x":0.125},{"id":"US-10","n":"Hemlock","t":"Hemlock Semiconductor, polysilicon expansion","inv":"Shin-Etsu (19.5% stake)","home":"Japan","sup":"$325m grant","w":"The award is final, but no source confirmed the project’s current status.","c":"United States","reg":"East Asia","loc":"Hemlock, MI","st":"Materials","aw":"Final award or approval","cap":0,"s":4,"sl":"Not verified","src":"https://www.nist.gov/news-events/news/2025/01/department-commerce-announces-chips-incentives-award-hemlock-semiconductor"},{"id":"US-11","n":"Powerex","t":"Powerex, power module line","inv":"Mitsubishi Electric (joint owner)","home":"Japan","sup":"$3m grant","w":"The award is final, but no source confirmed the project’s current status.","c":"United States","reg":"East Asia","loc":"Youngwood, PA","st":"Packaging and testing","aw":"Final award or approval","cap":0.015,"s":4,"sl":"Not verified","src":"https://www.nist.gov/chips/chips-program-office-awards"},{"id":"US-12","n":"BAE Systems","t":"BAE Systems, Nashua chip fab","inv":"BAE Systems","home":"United Kingdom","sup":"$35.5m grant","w":"The award is final, but no source confirmed the project’s current status.","c":"United States","reg":"Europe","loc":"Nashua, NH","st":"Chip fabs","aw":"Final award or approval","cap":0,"s":4,"sl":"Not verified","src":"https://www.manufacturingdive.com/news/chips-and-science-act-tracker-semiconductor-manufacturing/734039/"},{"id":"US-13","n":"Edwards","t":"Edwards Vacuum, dry pump plant","inv":"Atlas Copco","home":"Sweden","sup":"Up to $18m grant","w":"The award is final, but no source confirmed the project’s current status.","c":"United States","reg":"Europe","loc":"Genesee County, NY","st":"Equipment","aw":"Final award or approval","cap":0,"s":4,"sl":"Not verified","src":"https://www.nist.gov/chips/chips-program-office-awards"},{"id":"US-14","n":"X-FAB Texas","t":"X-FAB, Lubbock foundry expansion","inv":"X-FAB","home":"Belgium","sup":"$50m preliminary award","w":"The preliminary award had not been finalised by August 2026, and the plant’s own status was not verified.","c":"United States","reg":"Europe","loc":"Lubbock, TX","st":"Chip fabs","aw":"Preliminary terms","cap":0,"s":4,"sl":"Not verified","src":"https://www.manufacturingdive.com/news/chips-and-science-act-tracker-semiconductor-manufacturing/734039/"},{"id":"US-15","n":"Sumika Texas","t":"Sumika, process chemicals plant","inv":"Sumitomo Chemical","home":"Japan","sup":"$52m preliminary award","w":"The preliminary award had not been finalised by August 2026, and the plant’s own status was not verified.","c":"United States","reg":"East Asia","loc":"Baytown, TX","st":"Materials","aw":"Preliminary terms","cap":0,"s":4,"sl":"Not verified","src":"https://www.manufacturingdive.com/news/chips-and-science-act-tracker-semiconductor-manufacturing/734039/"},{"id":"US-17","n":"SK Siltron","t":"SK Siltron CSS, silicon carbide wafers","inv":"SK Siltron","home":"South Korea","sup":"$544m federal loan","w":"The loan closed in October 2024, but the plant’s current status was not verified.","c":"United States","reg":"East Asia","loc":"Bay City, MI","st":"Materials","aw":"Final award or approval","cap":0,"s":4,"sl":"Not verified","src":"https://www.energy.gov/edf/sk-siltron"},{"id":"DE-01","n":"ESMC Dresden","t":"ESMC, Dresden fab","inv":"TSMC (70%), with Bosch, Infineon and NXP","home":"Taiwan","sup":"€5bn in state aid (up to 50%)","w":"The building topped out in September 2026, reported as on schedule and within budget. First tools are due in the second half of 2027.","c":"Germany","reg":"East Asia","loc":"Dresden, Saxony","st":"Chip fabs","aw":"Final award or approval","cap":11.464,"s":1,"sl":"Under construction","src":"https://ec.europa.eu/commission/presscorner/detail/en/ip_24_4287","k":"PPPP","o":"On track","x":0.5},{"id":"DE-08","n":"Intel Magdeburg","t":"Intel, Magdeburg fabs","inv":"Intel","home":"United States","sup":"€9.9bn agreed (33%), EU approval still pending in May 2024","w":"Paused in September 2024 and cancelled in July 2025. Intel’s chief executive said the company had invested too much, too soon, without adequate demand.","c":"Germany","reg":"North America","loc":"Magdeburg, Saxony-Anhalt","st":"Chip fabs","aw":"Agreed, not approved","cap":34.392,"s":3,"sl":"Cancelled","src":"https://www.intc.com/news-events/press-releases/detail/1745/intel-reports-second-quarter-2025-financial-results","k":"PWWW","o":"Cancelled","x":0.33},{"id":"DE-09","n":"Wolfspeed Saarland","t":"Wolfspeed and ZF, Saarland fab","inv":"Wolfspeed","home":"United States","sup":"About €500m planned, per press reports","w":"Put on hold in October 2024 amid weak European demand for electric vehicles. ZF withdrew, and Wolfspeed filed for bankruptcy protection in June 2025.","c":"Germany","reg":"North America","loc":"Ensdorf, Saarland","st":"Chip fabs","aw":"Final award or approval","cap":3,"s":3,"sl":"Cancelled","src":"https://www.electrive.com/2024/10/24/construction-of-the-wolfspeed-and-zf-semiconductor-factory-is-on-hold/","k":"PPWW","o":"Cancelled","x":0.191},{"id":"IN-01","n":"Micron Gujarat","t":"Micron, Sanand assembly and test","inv":"Micron","home":"United States","sup":"Up to 70% of cost (50% central, 20% Gujarat)","w":"In commercial production since February 2026, about 15 months after the original target.","c":"India","reg":"North America","loc":"Sanand, Gujarat","st":"Packaging and testing","aw":"Final award or approval","cap":2.349,"s":0,"sl":"Producing","src":"https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-micron-technologys-semiconductor-assembly-test-and-packaging-atmp-facility-in-sanandgujarat/","k":"PPWP","o":"Delayed / slow start","x":0.7},{"id":"IN-02","n":"HCL-Foxconn","t":"HCL and Foxconn, Jewar plant","inv":"Foxconn (40%)","home":"Taiwan","sup":"Up to 50% of cost from the centre, plus state support","w":"The foundation stone was laid in February 2026. It is too early to judge against its schedule.","c":"India","reg":"East Asia","loc":"Jewar, Uttar Pradesh","st":"Packaging and testing","aw":"Final award or approval","cap":0.387,"s":1,"sl":"Under construction","src":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2128604&reg=48&lang=2","k":"WWWW","o":"Too early to judge","x":0.75},{"id":"IN-03","n":"3D Glass","t":"3D Glass Solutions, Bhubaneswar","inv":"3D Glass Solutions","home":"United States","sup":"About 62% of cost approved (central and state)","w":"The foundation stone was laid in April 2026, with commercial production planned for August 2028.","c":"India","reg":"North America","loc":"Bhubaneswar, Odisha","st":"Packaging and testing","aw":"Final award or approval","cap":0.203,"s":1,"sl":"Under construction","src":"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2253549&reg=3&lang=1","k":"WWAW","o":"Too early to judge","x":0.617},{"id":"IN-05","n":"Vedanta-Foxconn","t":"Vedanta and Foxconn, Dholera fabs","inv":"Foxconn (minority partner)","home":"Taiwan","sup":"50% of cost offered on conditions, never approved","w":"Foxconn left the venture in July 2023. The partners never secured the technology licence that central support depended on.","c":"India","reg":"East Asia","loc":"Dholera, Gujarat","st":"Chip fabs","aw":"Applied, not approved","cap":16.063,"s":3,"sl":"Cancelled","src":"https://www.business-standard.com/economy/news/vedanta-foxconn-setback-shows-cracks-in-modi-s-24-bn-manufacturing-push-123060200094_1.html","k":"AAAW","o":"Cancelled","x":0.5},{"id":"IN-06","n":"ISMC","t":"ISMC analog fab, Mysuru","inv":"Next Orbit Ventures, with Tower Semiconductor","home":"United Arab Emirates","sup":"Applied for 50% of cost, not approved","w":"Stalled in 2023 after Intel bid for Tower, the technology partner. Intel later dropped the bid, but the project did not recover.","c":"India","reg":"Middle East & Israel","loc":"Mysuru, Karnataka","st":"Chip fabs","aw":"Applied, not approved","cap":2.389,"s":3,"sl":"Cancelled","src":"https://www.business-standard.com/article/companies/ismc-to-invest-rs-22-900-cr-in-karnataka-on-semiconductor-fabrication-plant-122050100717_1.html","jv":1},{"id":"IN-07","n":"IGSS","t":"IGSS Ventures, Tamil Nadu fab","inv":"IGSS Ventures","home":"Singapore","sup":"Applied for 50% of cost, not approved","w":"The application for central support was not approved, and no construction was found.","c":"India","reg":"Southeast Asia","loc":"Tamil Nadu","st":"Chip fabs","aw":"Applied, not approved","cap":2.67,"s":3,"sl":"Cancelled","src":"https://www.business-standard.com/economy/news/vedanta-foxconn-setback-shows-cracks-in-modi-s-24-bn-manufacturing-push-123060200094_1.html","jv":1},{"id":"IN-08","n":"Adani-Tower","t":"Adani and Tower, Panvel fab","inv":"Tower Semiconductor (proposed partner)","home":"Israel","sup":"State package approved, central support not approved","w":"Talks were paused in 2025 over doubts about demand in India and how much of its own capital Tower would commit.","c":"India","reg":"Middle East & Israel","loc":"Panvel, Maharashtra","st":"Chip fabs","aw":"Applied, not approved","cap":8.756,"s":2,"sl":"Paused","src":"https://anysilicon.com/adani-enterprises-and-tower-semiconductor-pause-10-billion-chip-project-in-india/","jv":1},{"id":"MY-01","n":"Intel Penang","t":"Intel, Penang and Kulim packaging","inv":"Intel","home":"United States","sup":"Terms not published","w":"Start-up was deferred in September 2024 to match market conditions and is about two years late. Operations were still due to begin in 2026.","c":"Malaysia","reg":"North America","loc":"Penang & Kulim","st":"Packaging and testing","aw":"Terms not published","cap":7,"s":1,"sl":"Under construction, delayed","src":"https://newsroom.intel.com/corporate/foundry-momentum-progress-plan","k":"PPPP","o":"Delayed / slow start"},{"id":"MY-02","n":"Infineon Kulim 1","t":"Infineon, Kulim phase 1","inv":"Infineon","home":"Germany","sup":"Terms not published","w":"Opened in August 2024, on schedule.","c":"Malaysia","reg":"Europe","loc":"Kulim, Kedah","st":"Chip fabs","aw":"Terms not published","cap":2.293,"s":0,"sl":"Producing","src":"https://www.mida.gov.my/media-release/infineons-e7-billion-worlds-largest-resource-efficient-200mm-sic-power-fab-in-kulim-to-create-1500-high-value-jobs/","k":"PPPP","o":"On track"},{"id":"MY-03","n":"Infineon Kulim 2","t":"Infineon, Kulim phase 2","inv":"Infineon","home":"Germany","sup":"Terms not published","w":"Construction was postponed in November 2024 during a market downturn. No restart had been found by September 2026.","c":"Malaysia","reg":"Europe","loc":"Kulim, Kedah","st":"Chip fabs","aw":"Terms not published","cap":5.732,"s":2,"sl":"Paused","src":"https://www.eenewseurope.com/en/infineon-delays-kulim-fab-expansion/","k":"PPPP","o":"Paused"},{"id":"MY-04","n":"TI Kuala Lumpur","t":"Texas Instruments, Kuala Lumpur","inv":"Texas Instruments","home":"United States","sup":"Terms not published","w":"No evidence was found that the new factory is operating.","c":"Malaysia","reg":"North America","loc":"Kuala Lumpur","st":"Packaging and testing","aw":"Terms not published","cap":2.353,"s":4,"sl":"Not verified","src":"https://bernama.com/en/news.php?id=2197853","k":"PPPP","o":"Not verified"},{"id":"MY-05","n":"TI Melaka","t":"Texas Instruments, Melaka","inv":"Texas Instruments","home":"United States","sup":"Terms not published","w":"Opened in November 2025 and in production.","c":"Malaysia","reg":"North America","loc":"Melaka","st":"Packaging and testing","aw":"Terms not published","cap":1.226,"s":0,"sl":"Producing","src":"https://bernama.com/en/news.php?id=2197853","k":"PPPP","o":"On track"},{"id":"MY-06","n":"AT&S Kulim","t":"AT&S, Kulim substrate plant","inv":"AT&S","home":"Austria","sup":"Terms not published","w":"High-volume production began in May 2025, about a year later than planned.","c":"Malaysia","reg":"Europe","loc":"Kulim, Kedah","st":"Materials","aw":"Terms not published","cap":2.084,"s":0,"sl":"Producing","src":"https://ats.net/en/press/ats-starts-high-volume-manufacturing-at-new-plant-in-kulim-malaysia/","k":"PPWW","o":"Delayed / slow start"},{"id":"MY-08","n":"Micron Penang","t":"Micron, Batu Kawan assembly and test","inv":"Micron","home":"United States","sup":"Terms not published","w":"Opened in October 2023.","c":"Malaysia","reg":"North America","loc":"Batu Kawan, Penang","st":"Packaging and testing","aw":"Terms not published","cap":1,"s":0,"sl":"Producing","src":"https://www.bernama.com/en/news.php?id=2234447","k":"PPPP","o":"On track"},{"id":"MY-09","n":"ams OSRAM","t":"ams OSRAM, Kulim microLED fab","inv":"ams OSRAM","home":"Austria","sup":"Terms not published","w":"Ended in February 2024 after its main microLED customer cancelled.","c":"Malaysia","reg":"Europe","loc":"Kulim Hi-Tech Park, Kedah","st":"Chip fabs","aw":"Terms not published","cap":0.917,"s":3,"sl":"Cancelled","src":"https://optics.org/news/15/2/45","k":"WWPW","o":"Cancelled"},{"id":"MY-10","n":"Lam Research","t":"Lam Research, Batu Kawan plant","inv":"Lam Research","home":"United States","sup":"Terms not published","w":"Opened in August 2021.","c":"Malaysia","reg":"North America","loc":"Batu Kawan, Penang","st":"Equipment","aw":"Terms not published","cap":0.245,"s":0,"sl":"Producing","src":"https://www.malaymail.com/news/money/2021/08/03/lam-research-opens-largest-manufacturing-plant-in-penang-with-rm1b-investme/1994835","k":"PPPP","o":"On track"},{"id":"MY-11","n":"ASE Penang","t":"ASE, fifth Penang plant","inv":"ASE Technology","home":"Taiwan","sup":"Terms not published","w":"Opened in February 2025.","c":"Malaysia","reg":"East Asia","loc":"Bayan Lepas, Penang","st":"Packaging and testing","aw":"Terms not published","cap":0,"s":0,"sl":"Producing","src":"https://bernama.com/en/news.php?id=2393802"},{"id":"MY-12","n":"Bosch Penang","t":"Bosch, Penang chip testing site","inv":"Robert Bosch","home":"Germany","sup":"Terms not published","w":"Opened in August 2023.","c":"Malaysia","reg":"Europe","loc":"Batu Kawan, Penang","st":"Packaging and testing","aw":"Terms not published","cap":0.397,"s":0,"sl":"Producing","src":"https://www.bosch.com.my/news-and-stories/bosch-opens-new-semiconductor-backend-site-for-chips-in-penang/"},{"id":"MY-13","n":"Nexperia","t":"Nexperia, Seremban facility","inv":"Nexperia (owned by Wingtech, China)","home":"Netherlands","sup":"Terms not published","w":"Launched in December 2021.","c":"Malaysia","reg":"Europe","loc":"Seremban, Negeri Sembilan","st":"Packaging and testing","aw":"Terms not published","cap":0,"s":0,"sl":"Producing","src":"https://www.mida.gov.my/media-release/nexperia-malaysia-to-ramp-up-chip-production-with-new-production-facility-in-negeri-sembilan/"},{"id":"MY-14","n":"Nexperia expansion","t":"Nexperia, Seremban expansion","inv":"Nexperia (owned by Wingtech, China)","home":"Netherlands","sup":"Terms not published","w":"Planned in 2021. In February 2026 the expansion was still described as being ahead.","c":"Malaysia","reg":"Europe","loc":"Seremban, Negeri Sembilan","st":"Packaging and testing","aw":"Terms not published","cap":0.294,"s":4,"sl":"Not verified","src":"https://www.businesstoday.com.my/2021/12/09/nexperia-looking-to-expand-newly-launched-chip-plant-with-rm1-2-billion-investment/"},{"id":"MY-16","n":"Chipbond","t":"Chipbond, Penang facility","inv":"Chipbond","home":"Taiwan","sup":"Terms not published","w":"Announced by Malaysia’s investment agency. Its current status was not verified.","c":"Malaysia","reg":"East Asia","loc":"Penang","st":"Packaging and testing","aw":"Terms not published","cap":0,"s":4,"sl":"Not verified","src":"https://www.mida.gov.my/media-release/chipbond-technology-strengthens-malaysias-advanced-semiconductor-ecosystem-with-new-penang-facility/"}];
+const S=['Producing','Broken ground, not yet producing','Paused','Cancelled','Not verified'],O=['United States','Malaysia','Germany','India'];
+const Q={'On track':0,'Delayed / slow start':1,'Too early to judge':5,'Paused':2,'Cancelled':3,'Not verified':4},QN=['On track','Late or slow','Too early','Paused','Cancelled','Not verified'];
+const usd=v=>v>=10?'$'+Math.round(v)+'bn':v>=1?'$'+v.toFixed(1)+'bn':'$'+Math.round(v*1000)+'m',id=i=>D.find(d=>d.id===i);
+const sum=(a,f=()=>1)=>a.filter(f).reduce((t,d)=>t+d.cap,0),by={c:'Country',st:'Type of plant',reg:"Investor's region",aw:'Award stage'};
+let g='c',m='cap',cur='DE-08',jv=false;
+const set=()=>D.filter(d=>jv||!d.jv),up=d=>d.s<2,pct=(k,v)=>{const a=set().filter(d=>d[k]===v);return Math.round(100*sum(a,up)/sum(a))+'%'};
+const btn=(d,w)=>`<button class="pj k${d.s}" data-id="${d.id}" style="flex-grow:${w}" title="${d.n}, ${d.cap?usd(d.cap):'investment not disclosed'}" aria-label="${d.t}, ${d.cap?usd(d.cap):'investment not disclosed'}, ${d.sl}"><span><b>${d.n}</b>${d.cap?usd(d.cap):''}</span></button>`;
+const href=d=>d.src.replace(/&/g,'&amp;'),order=(a,b)=>a.s-b.s||b.cap-a.cap,key=(a,v)=>S.map((n,i)=>`<span><i class="k${i}"></i>${n}${v?' '+usd(sum(a,d=>d.s===i)):''}</span>`).join('');
+const base=D.filter(d=>!d.jv&&d.cap).sort(order);
+$('strip').innerHTML=base.map(d=>btn(d,d.cap)).join('');$('stripKey').innerHTML=key(base,1);$('rowKey').innerHTML=key(D,0);
+document.querySelectorAll('.ok').forEach(e=>e.innerHTML=Object.values(Q).map((c,i)=>`<span><i class="k${c}"></i>${QN[i]}</span>`).join(''));
+const say={
+c:()=>`Germany is at ${pct('c','Germany')} and Malaysia at ${pct('c','Malaysia')}. By number of projects the US figure is only 6 of 15, because nine awards could not be verified.`,
+st:()=>`Every dollar of stalled investment was for a chip fab. No packaging, materials or equipment project in the sample has been paused or cancelled.`,
+reg:()=>`East Asian firms have broken ground on ${pct('reg','East Asia')} of what they announced. North American firms are at ${pct('reg','North America')}, mostly because Intel cancelled in Germany.`,
+aw:()=>`Projects rarely fell through after a final award: ${pct('aw','Final award or approval')} of that investment has broken ground. Most of the money that stalled had never been approved.`};
+const fit=()=>document.querySelectorAll('.pj span').forEach(s=>{const p=s.parentNode;if(p.clientWidth)s.classList.toggle('no',s.offsetWidth>p.clientWidth-s.offsetLeft-4)});
+const mark=()=>document.querySelectorAll('.pj[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===cur));
+function rows(){
+  const a=set(),v=[...new Set(a.map(d=>d[g]))].map(n=>({n,a:a.filter(d=>d[g]===n&&(m==='n'||d.cap)).sort(order)})).filter(r=>r.a.length);
+  v.sort((p,q)=>g==='c'?O.indexOf(p.n)-O.indexOf(q.n):m==='n'?q.a.length-p.a.length:sum(q.a)-sum(p.a));
+  $('rows').innerHTML=v.map(r=>{const n=r.a.length,k=r.a.filter(up).length;return `<div class="row"><div><h3>${r.n}</h3><span class="soft">${m==='n'?`${k} of ${n} ${n>1?'have':'has'} broken ground`:`${usd(sum(r.a))}, ${Math.round(100*sum(r.a,up)/sum(r.a))}% broken ground`}</span></div><div class="bar">${r.a.map(d=>btn(d,m==='n'?1:d.cap)).join('')}</div></div>`}).join('');
+  $('say').textContent=say[g]();
+  $('und').textContent=m==='n'?'Each block is one project.':`Each bar adds to 100% of the investment announced in that row. ${a.filter(d=>!d.cap).length} projects that did not disclose an amount are not shown.`;
+  $('pick').innerHTML=O.map(c=>`<optgroup label="${c}">${a.filter(d=>d.c===c).sort((x,y)=>y.cap-x.cap).map(d=>`<option value="${d.id}">${d.n}${d.cap?', '+usd(d.cap):''}</option>`).join('')}</optgroup>`).join('');
+  $('tb1').innerHTML=[...a].sort((x,y)=>y.cap-x.cap).map(d=>`<tr><td>${d.t}</td><td>${d.c}</td><td class="r">${d.cap?d.cap.toFixed(d.cap<.1?3:1):'Not disclosed'}</td><td style="padding-left:24px">${d.sl}</td><td><a href="${href(d)}">Open source</a></td></tr>`).join('');
+  fit();mark();
+}
+const C=['Demand','Technology','Ecosystem','Investor'],PW={P:'yes',W:'partly',A:'no',U:'unknown'},tiles=k=>`<div class="tiles">${C.map((c,i)=>`<span class="${k[i]}" title="${c}: ${PW[k[i]]}">${c}</span>`).join('')}</div>`;
+function one(){
+  const d=id(cur);$('pick').value=cur;
+  $('one').innerHTML=`<p class="tag"><i class="k${d.s}"></i>${d.sl}</p><p class="serif">${d.t}</p><p>${d.w}</p>${d.k?tiles(d.k):''}<dl><dt>Investment</dt><dd>${d.cap?usd(d.cap):'Not disclosed'}</dd><dt>Investor</dt><dd>${d.inv}, ${d.home}</dd><dt>Where</dt><dd>${d.loc}, ${d.c}</dd><dt>Support</dt><dd>${d.sup}</dd><dt>Source</dt><dd><a href="${href(d)}">${new URL(d.src).hostname.replace('www.','')}</a></dd></dl>`;mark();
+}
+// Pairs
+const pr=[['Germany','DE-01','On track',0,'Up to 50% of cost in aid. Ground broken August 2024, topped out September 2026.','DE-08','Cancelled',3,'About 33% of cost in aid agreed. Paused September 2024, cancelled July 2025.','A process not yet at volume, no fab cluster nearby and an investor under financial strain.'],
+['India','IN-01','Producing, late',1,'Up to 70% of cost. Announced June 2023, in production from February 2026.','IN-05','Cancelled',3,'50% offered, never approved. Foxconn left in July 2023.','No technology partner, no named customer and no fab base in India.'],
+['United States','US-01','Producing, late',1,'Grant of 10% of cost. Apple committed as a buyer. First fab in production since late 2024, the second about a year behind.','US-03','About 3 years late',1,'Grants of 13.5% of cost. First output September 2026.','No customer at announcement. The fab waited for the Tesla contract of July 2025.']];
+const cell=(i,l,c,t)=>`<div><div class="hd"><h4>${id(i).n}</h4><span class="pill k${c}">${l}</span></div>${tiles(id(i).k)}<p>${t}</p></div>`;
+$('pairs').innerHTML=pr.map(p=>`<div class="pair"><h3>${p[0]}</h3>${cell(...p.slice(1,5))}${cell(...p.slice(5,9))}<div class="miss"><h4>What was missing</h4><p>${p[9]}</p></div></div>`).join('');
+// Support share
+const sf={'IN-02':'rule ceiling','IN-01':'published rule','IN-05':'offered, never approved','DE-01':'upper bound','DE-08':'agreed','DE-09':'reported plan'};
+$('subs').innerHTML=[['India','Micron, on up to 70%, is producing about 15 months late. Vedanta-Foxconn, offered 50% under the same scheme, collapsed.'],['Germany','ESMC, on up to 50%, is on track. Intel, with 33% agreed, cancelled.'],['United States','Grants cluster between 10% and 14% for projects that are on track, late or unverified alike.']].map(([c,t])=>`<div class="sub"><div><h3>${c}</h3><p class="soft">${t}</p></div><div>${D.filter(d=>d.c===c&&d.x&&!d.jv).sort((a,b)=>b.x-a.x).map(d=>`<div class="hb"><span>${d.n}${sf[d.id]?` <span class="soft">(${sf[d.id]})</span>`:''}</span><i class="k${Q[d.o]}" style="width:${d.x/.8*100}%"></i><b>${Math.round(d.x*100)}%</b></div>`).join('')}</div></div>`).join('');
+// Conditions
+const K=D.filter(d=>d.k),nP=d=>d.k.split('P').length-1,bad=d=>d.o==='Paused'||d.o==='Cancelled',ver=K.filter(d=>d.o!=='Not verified');
+$('grid').innerHTML='<div>In place</div>'+QN.map(q=>`<div>${q}</div>`).join('')+[['All four',4,4],['Three',3,3],['Two',2,2],['One or none',0,1]].map(([n,a,b])=>`<div>${n}</div>`+Object.keys(Q).map(q=>`<div class="dots">${K.filter(d=>nP(d)>=a&&nP(d)<=b&&d.o===q).map(d=>`<button class="dot k${Q[q]}" data-dot="${d.id}" title="${d.n}" aria-label="${d.t}, ${q}"></button>`).join('')}</div>`).join('')).join('');
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-dot]');if(!b)return;$('grid').querySelectorAll('.dot').forEach(x=>x.setAttribute('aria-pressed',x===b));const d=id(b.dataset.dot);$('dotSay').innerHTML=`<strong style="font-weight:600">${d.t}.</strong> ${d.w}`});
+$('gaps').innerHTML=C.map((c,i)=>{const r=p=>{const a=ver.filter(d=>(d.k[i]==='P')===p),n=a.filter(bad).length;return{n,t:a.length,p:n/a.length}},y=r(true),z=r(false);return{c,y,z}}).sort((a,b)=>(b.z.p-b.y.p)-(a.z.p-a.y.p)).map(({c,y,z})=>`<div class="gap"><h4>${c}</h4>${[[y,'k0','in place'],[z,'k3','weak or absent']].map(([q,k,l])=>`<div><i class="${k}" style="width:${q.p*200}%"></i><span>${Math.round(q.p*100)}% ${l}<br><span class="soft">${q.n} of ${q.t}</span></span></div>`).join('')}</div>`).join('');
+// Ecosystem
+const cl=(fab,fitE)=>ver.filter(d=>(d.st==='Chip fabs')===fab&&(d.k[2]==='P')===fitE).sort((a,b)=>Object.keys(Q).indexOf(a.o)-Object.keys(Q).indexOf(b.o));
+const tally=a=>QN.map((n,i)=>[a.filter(d=>d.o===Object.keys(Q)[i]).length,n.toLowerCase()]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
+$('mx').innerHTML='<h4></h4><h4>Region already makes this</h4><h4>Region does not</h4>'+[['Chip fabs',true],['Packaging, materials and equipment',false]].map(([n,f])=>`<h3>${n}</h3>`+[true,false].map(e=>{const a=cl(f,e),t=tally(a);return `<div class="${e?'y':'z'}"><p>${t[0].toUpperCase()+t.slice(1)}</p><ul>${a.map(d=>`<li class="k${Q[d.o]}">${d.n}</li>`).join('')}</ul></div>`}).join('')).join('');
+const pickIt=i=>{if(id(i).jv&&!jv)return;cur=i;one()};
+document.addEventListener('click',e=>{const b=e.target.closest('.pj[data-id]');if(!b)return;pickIt(b.dataset.id);if(b.closest('#strip'))toProject=true,location.hash='chip-projects';else if(innerWidth<861)$('panel').scrollIntoView({block:'center'})});
+$('pick').addEventListener('change',e=>pickIt(e.target.value));
+const seg=(el,o,get,put)=>{$(el).innerHTML=Object.entries(o).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===get()}">${n}</button>`).join('');$(el).addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;put(k);[...$(el).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));rows();one()})};
+seg('by',by,()=>g,k=>g=k);seg('mode',{cap:'Investment',n:'Projects'},()=>m,k=>m=k);
+$('jv').addEventListener('change',e=>{jv=e.target.checked;if(!jv&&id(cur).jv)cur='DE-08';rows();one()});
+rows();one();const ro1=new ResizeObserver(fit);ro1.observe($('strip'));ro1.observe($('rows'));document.fonts?.ready.then(fit);
+}
+{ // India-Germany automotive trade
+const Y=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+// x = India's exports to Germany, m = Germany's exports to India, US$ million (UN Comtrade)
+const P=[
+{id:'parts',n:'Vehicle parts',hs:'HS 8708',x:[202.3,232.4,299.3,294.9,261,369.5,367.1,410.1,435.1,560.1],m:[473.8,548.7,675.7,384.4,265.4,413.7,448.6,611.8,584.8,521.8],
+ t:"Parts are the core of this relationship, and the two directions have converged. India's exports rose from $202 million to $560 million while Germany's grew only 10% end to end. The index went from 0.598 to 0.965."},
+{id:'engparts',n:'Engine parts',hs:'HS 8409',x:[73.2,65.6,82.6,90.5,83.1,134.2,113.9,129,99.3,99],m:[111.8,163.5,231.4,137,97.8,167.3,219.9,251.7,227.8,229.9],
+ t:"Engine parts moved the other way. Germany's exports more than doubled after 2020, from $98 million to $230 million, while India's rose only from $83 million to $99 million. The index fell from 0.919 to 0.602."},
+{id:'cars',n:'Passenger cars',hs:'HS 8703',x:[191.9,176.3,84.2,57.9,3.7,2,3.3,60.7,7.3,17.7],m:[58.3,37.6,39.2,27.2,49.2,49.6,76,180.1,176.3,104],
+ t:"India was the net car exporter until 2019, then its sales almost vanished. My paper links the fall to Ford and Nissan moving Europe-bound production out of India, and the 2023 rise to a one-off Mercedes-Benz shipment. A few firms' decisions can swing a total this small."},
+{id:'diesel',n:'Diesel engines',hs:'HS 8408',x:[1.7,1.3,1.9,1.9,2,8,22.8,29.1,17.7,29.2],m:[56.2,65.9,77.4,36.6,41.2,26.3,51.1,48.8,27.3,35.6],
+ t:"Diesel engines went from almost entirely one-way to nearly balanced, with the index rising from 0.059 to 0.901. Only part of that is India selling more. Germany's exports also fell by 37%."},
+{id:'petrol',n:'Petrol engines',hs:'HS 8407',x:[17.6,1,9.5,2.6,4.8,4.6,3.6,1.5,7.7,11.2],m:[11.7,5,17.6,2.3,3.3,3.1,8.4,8.4,9.1,5],
+ t:"There is no trend to read here. Flows stay under $20 million each way, so a single shipment can move the index sharply. It jumped from 0.303 to 0.917 between 2023 and 2024."},
+{id:'moto',n:'Motorcycles',hs:'HS 8711',x:[4.1,18.5,18,24.7,13.1,40.4,36.7,33.1,44.5,11.7],m:[.4,5,6.2,3.3,2.8,2.1,2.3,3.5,4.8,3.7],
+ t:"India sold Germany more motorcycles than it bought in every year of the series. The index rose in 2025 mainly because India's exports dropped from $44.5 million to $11.7 million, not because trade became more two-way."}];
+const TX=[490.8,495.1,495.6,472.5,367.6,558.8,547.4,663.5,611.6,729.1],TM=[712.3,825.8,1047.5,590.8,459.8,662.2,806.3,1104.3,1030.1,900];
+const all={id:'all',n:'All six products',hs:'six HS headings',x:TX,m:TM,
+ t:"Germany still sells India more than it buys, but the gap narrowed from $441 million in 2023 to $171 million in 2025. Parts and engines made up 92% of trade in 2025, so the story of this relationship is components, not finished vehicles."};
+const abs=i=>P.reduce((s,p)=>s+Math.abs(p.x[i]-p.m[i]),0),tot=i=>P.reduce((s,p)=>s+p.x[i]+p.m[i],0);
+const gl=(p,i)=>p.id==='all'?1-abs(i)/tot(i):1-Math.abs(p.x[i]-p.m[i])/(p.x[i]+p.m[i]);
+const L=[P[0],...P.slice(1),all];
+let cur=P[0],k=9;
+const f1=v=>v.toLocaleString('en',{minimumFractionDigits:1,maximumFractionDigits:1}),usd=v=>'$'+f1(v)+'m';
+
+// Line charts
+const nice=v=>{const e=10**Math.floor(Math.log10(v));return[1,1.5,2,3,4,5,6,8,10].map(q=>q*e).find(q=>q>=v)};
+const geo=w=>{const l=54,r=w-54;return{l,r,X:i=>l+(r-l)*i/9}};
+function chart(svg,series,top,ticks,fmt,lab){
+  const w=svg.clientWidth;if(!w)return;const h=+svg.getAttribute('height'),{l,r,X}=geo(w),t=14,b=h-28,V=v=>b-(b-t)*v/top;
+  let s=ticks.map(v=>`<line x1="${l}" x2="${r}" y1="${V(v)}" y2="${V(v)}" stroke="var(--line)"/><text x="${l-10}" y="${V(v)+5}" text-anchor="end">${fmt(v)}</text>`).join('');
+  s+=Y.map((y,i)=>w<520&&i%3?'':`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${y}</text>`).join('');
+  s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${t}" y2="${b}" stroke="var(--ink)" stroke-opacity=".35"/>`;
+  s+=series.map(q=>`<path d="${q.d.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+V(v).toFixed(1)).join('')}" fill="none" stroke="${q.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(k)}" cy="${V(q.d[k])}" r="5.5" fill="${q.c}" stroke="#fff" stroke-width="2"/>`).join('');
+  const e=series.map(q=>({y:V(q.d[9])+5,v:q.d[9]})).sort((a,c)=>a.y-c.y);
+  if(e[1]&&e[1].y-e[0].y<17){const m=(e[0].y+e[1].y)/2;e[0].y=m-8.5;e[1].y=m+8.5;const o=e[1].y-(b+5);if(o>0){e[0].y-=o;e[1].y-=o}}
+  s+=e.map(q=>`<text class="val" x="${r+11}" y="${q.y}">${lab(q.v)}</text>`).join('');
+  svg.innerHTML=s;
+}
+const mi=s=>`<mi>${s}</mi>`,mn=s=>`<mn>${s}</mn>`,mo=s=>`<mo>${s}</mo>`,row=(...a)=>`<mrow>${a.join('')}</mrow>`,frac=(a,b)=>`<mfrac>${a}${b}</mfrac>`,eq=(...a)=>`<div class="scroll"><math display="block" style="text-align:left;width:max-content">${row(...a)}</math></div>`;
+const sub=(a,b)=>`<msub>${mi(a)}${mi(b)}</msub>`;
+function draw(){
+  const p=cur,x=p.x[k],m=p.m[k],g=gl(p,k),top=nice(Math.max(...p.x,...p.m)),d=x-m;
+  $('t1').textContent=p.n+(p.id==='all'?'':` (${p.hs})`);
+  chart($('flow'),[{d:p.x,c:'var(--c0)'},{d:p.m,c:'var(--ink)'}],top,[0,top/2,top],v=>v.toLocaleString('en'),v=>v>=20?Math.round(v).toLocaleString('en'):f1(v));
+  chart($('index'),[{d:Y.map((_,i)=>gl(p,i)),c:'var(--ink)'}],1,[0,.5,1],v=>v,v=>v.toFixed(3));
+  $('yr').textContent=Y[k];$('vx').textContent=usd(x);$('vm').textContent=usd(m);$('prev').disabled=!k;$('next').disabled=k===9;
+  $('bal').innerHTML=`<strong style="font-weight:600">${d>0?'India':'Germany'} sold ${usd(Math.abs(d))} more</strong> than it bought`;
+  const A=p.id==='all';
+  $('math').innerHTML=(A?
+    eq('<mi>GL</mi>',mo('='),mn(1),mo('−'),frac(row('<munder><mo>∑</mo><mi>i</mi></munder>',mo('|'),sub('X','i'),mo('−'),sub('M','i'),mo('|')),row('<munder><mo>∑</mo><mi>i</mi></munder>',mo('('),sub('X','i'),mo('+'),sub('M','i'),mo(')'))))+
+    `<p class="soft">X is India's exports to Germany, M is Germany's exports to India, and i runs over the six products.</p>`+
+    eq('<mi>GL</mi>',mo('='),mn(1),mo('−'),frac(mn(f1(abs(k))),mn(f1(tot(k)))),mo('='),`<mn mathvariant="bold">${g.toFixed(3)}</mn>`):
+    eq('<mi>GL</mi>',mo('='),mn(1),mo('−'),frac(row(mo('|'),mi('X'),mo('−'),mi('M'),mo('|')),row(mi('X'),mo('+'),mi('M'))))+
+    `<p class="soft">X is India's exports to Germany and M is Germany's exports to India.</p>`+
+    eq('<mi>GL</mi>',mo('='),mn(1),mo('−'),frac(row(mo('|'),mn(f1(x)),mo('−'),mn(f1(m)),mo('|')),row(mn(f1(x)),mo('+'),mn(f1(m)))),mo('='),mn(g.toFixed(3))));
+  $('note').textContent=p.t;
+  $('tb2').innerHTML=Y.map((y,i)=>`<tr><td>${y}</td><td>${f1(p.x[i])}</td><td>${f1(p.m[i])}</td><td>${gl(p,i).toFixed(3)}</td></tr>`).join('');
+}
+$('prod').innerHTML=L.map((p,i)=>`<button id="p-${p.id}" aria-pressed="${!i}">${p.n}</button>`).join('');
+L.forEach(p=>$('p-'+p.id).addEventListener('click',()=>{cur=p;L.forEach(q=>$('p-'+q.id).setAttribute('aria-pressed',q===p));draw()}));
+const go=i=>{i=Math.max(0,Math.min(9,i));if(i!==k){k=i;draw()}};
+$('prev').addEventListener('click',()=>go(k-1));$('next').addEventListener('click',()=>go(k+1));
+for(const s of[$('flow'),$('index')])for(const ev of['pointermove','pointerdown'])s.addEventListener(ev,e=>{const b=s.getBoundingClientRect(),{l,r}=geo(b.width);go(Math.round((e.clientX-b.left-l)/(r-l)*9))});
+draw();
+const ro=new ResizeObserver(draw);ro.observe($('flow'));
+}
+{ // Pages: the part after # names the page
+const V=[...document.querySelectorAll('.view')],N=[...document.querySelectorAll('.top a')];
+const show=()=>{const h=location.hash.slice(1),v=V.find(x=>x.dataset.v===h)||V[0];V.forEach(x=>x.hidden=x!==v);N.forEach(a=>a.getAttribute('href')==='#'+v.dataset.v&&v!==V[0]?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(toProject){toProject=false;$('panel').scrollIntoView({block:'center'})}else scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+$('toContact').addEventListener('click',e=>{e.preventDefault();$('foot').scrollIntoView({block:'end'})});
+}
+</script>
+</body>
+</html>
