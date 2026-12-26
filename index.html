@@ -25,11 +25,14 @@
 .work{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px 48px;align-items:center;padding-block:30px;border-top:1px solid var(--line);text-decoration:none}
 .work:last-of-type{border-bottom:1px solid var(--line)}.work:hover .serif{text-decoration:underline;text-decoration-color:var(--c1);text-decoration-thickness:2px}
 .work svg{display:block;width:100%;max-width:240px;height:auto}.work .serif{font-size:25px;margin-bottom:6px}.work>span{color:var(--blue);font-weight:600}
+.role{display:grid;grid-template-columns:minmax(0,10em) minmax(0,16em) minmax(0,1fr);gap:4px 40px;padding-block:20px;border-top:1px solid var(--line)}.role:last-of-type{border-bottom:1px solid var(--line)}
+.role .when{font-weight:600;color:var(--blue)}
+@media(max-width:900px){.role{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.who,.work{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><a href="/chip-projects/">Chip projects</a><a href="/india-germany-trade/">Trade</a><a href="/dollar/">Dollar</a><a href="/policing-in-brazil/">Policing</a><a href="/more-research/">More research</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></nav></div></header>
+<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><a href="/" aria-current="page">Home</a><a href="/chip-projects/">Chip projects</a><a href="/india-germany-trade/">Trade</a><a href="/dollar/">Dollar</a><a href="/policing-in-brazil/">Policing</a><a href="/more-research/">More research</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></nav></div></header>
 
 <main>
 <section class="navy">
@@ -44,8 +47,21 @@
   <div class="strip" id="strip"></div>
   <div class="in" style="padding-block:16px 28px"><div class="key" id="stripKey"></div></div>
 </section>
+<section class="sec wash"><div class="in">
+  <div class="lead"><h2>Experience</h2><p class="soft">Three years and five months at Invest India, on trade promotion, small-business schemes and AI policy.</p></div>
+  <div class="figs" style="margin-bottom:44px">
+    <div><p class="serif">1,000+</p><p>officials trained in AI use, including the Prime Minister's Office, 20+ ministries and diplomats from 10+ countries.</p></div>
+    <div><p class="serif">27 of 28</p><p>states won approval under the Unity Mall Scheme. I led the evaluation of their proposals.</p></div>
+    <div><p class="serif">500+</p><p>products from 30+ states and Union Territories on the government e‑marketplace storefront I planned and launched.</p></div>
+  </div>
+  <div class="role"><p class="when">Jan to May 2027</p><div><h3>Teaching Assistant</h3><p class="soft">Lee Kuan Yew School, NUS</p></div><p>Upcoming role on a macroeconomics course covering the US, China, India and the global economy, taught by Prof. Alfred Schipke.</p></div>
+  <div class="role"><p class="when">Aug to Dec 2026</p><div><h3>Intern</h3><p class="soft">Global Finance &amp; Technology Network</p></div><p>Supported the delivery of Singapore FinTech Festival 2026 and helped curate speaker sessions for the India Pavilion.</p></div>
+  <div class="role"><p class="when">Apr 2024 to Jun 2025</p><div><h3>Assistant Manager, AI Team</h3><p class="soft">Invest India</p></div><p>Ran AI training for government and co-designed the beta of iChat, a chatbot that answers investors' policy questions.</p></div>
+  <div class="role"><p class="when">Feb 2022 to Mar 2024</p><div><h3>Associate, then Assistant Manager, One District One Product</h3><p class="soft">Invest India</p></div><p>Evaluated state proposals, ran a full public tender and negotiated a delivery agreement with the Department of Posts for sellers in remote districts.</p></div>
+  <p class="links" style="margin-top:32px"><a class="btn" href="/experience/">Full experience</a><a href="/jacob-george-resume.pdf">Resume (PDF)</a></p>
+</div></section>
 <section class="sec"><div class="in">
-  <h2 style="margin-bottom:28px">Work</h2>
+  <h2 style="margin-bottom:28px">Research</h2>
   <a class="work" href="/chip-projects/"><svg viewBox="0 0 240 90" aria-hidden="true"><path d="M4 76h44V60h44V44h44V28h44V12h52v74H4z" fill="#e4ecf7"/><path d="M4 74h44M48 58h44M92 42h44M136 26h44M180 10h52" stroke="#1c5cab" stroke-width="5"/></svg>
     <div><p class="serif">Beyond Subsidies</p><p>When do investment incentives turn announced chip projects into production? Evidence from 36 foreign projects in four countries.</p></div><span>Open</span></a>
   <a class="work" href="/india-germany-trade/"><svg viewBox="0 0 240 90" aria-hidden="true"><path d="M4 41 30 30 55 11 81 48 107 64 133 45 159 41 185 20 210 23 236 31" fill="none" stroke="#14202e" stroke-width="4" stroke-linejoin="round"/><path d="M4 73 30 69 55 61 81 61 107 65 133 51 159 51 185 46 210 43 236 27" fill="none" stroke="#1c5cab" stroke-width="4" stroke-linejoin="round"/></svg>
