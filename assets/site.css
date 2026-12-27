@@ -55,3 +55,8 @@ footer .count{font-size:16px;margin-top:18px;min-height:1.55em}
 .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 56px;align-items:end}
 .who p{font-size:19px}.who p+p{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 22px}
 @media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+/* Research rows, on Home and Research */
+.work{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:12px 48px;align-items:center;padding-block:30px;border-top:1px solid var(--line);text-decoration:none}
+.work:last-of-type{border-bottom:1px solid var(--line)}.work:hover .serif{text-decoration:underline;text-decoration-color:var(--c1);text-decoration-thickness:2px}
+.work svg{display:block;width:100%;max-width:240px;height:auto}.work .serif{font-size:25px;margin-bottom:6px}.work>span{color:var(--blue);font-weight:600}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
