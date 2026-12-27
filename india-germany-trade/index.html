@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
 <title>India and Germany&#x27;s automotive trade | Jacob George</title>
 <meta name="description" content="In 2025, India sold Germany more vehicle parts than it bought, for the first time in ten years of data. Pick a product and a year to see where trade runs both ways.">
 <link rel="canonical" href="https://jac0bgeorge.github.io/india-germany-trade/">
@@ -14,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314202e'/%3E%3Cpath d='M8 52h12V42h12V32h12V22h12v30z' fill='%2386b6ef'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=91d6bfda">
+<link rel="stylesheet" href="/assets/site.css?v=74ff88ea">
 <style>
 math{font-size:1.15em}
 .lg{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:16px;margin-bottom:8px}.lg span{display:inline-flex;align-items:center;gap:8px}.lg s{width:20px;height:3px}
@@ -25,10 +27,12 @@ math{font-size:1.15em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2px}.two div{background:var(--wash);padding:14px 16px}
 .two dt{font-size:16px;color:var(--soft)}.two dd{font:600 29px/1.25 "Source Serif 4",Georgia,serif}
 .bal{padding-block:14px 4px}#math .scroll{padding-block:10px}#note{border-top:1px solid var(--line);margin-top:12px;padding-top:18px}
+#gv{color:var(--ink);font-weight:600}
+@media(max-width:860px){.dash{gap:0}.dash>div{display:contents}#t1{order:1;margin-bottom:8px}.yr{order:2;margin-bottom:10px}.yr output{font-size:36px}.dash .two{order:3}.bal{order:4;padding-block:12px}.lg{order:5}#flow{order:6}#t2{order:7}#t3{order:8}#index{order:9}#math{order:10;margin-top:20px}#note{order:11}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><a href="/">Home</a><a href="/chip-projects/">Chip projects</a><a href="/research/" aria-current="true">Research</a><a href="/ai-policy/">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></nav></div></header>
+<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><button class="mb" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button><div class="lnk" id="menu"><a href="/">Home</a><a href="/chip-projects/">Chip projects</a><a href="/research/" aria-current="true">Research</a><a href="/ai-policy/">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></div></nav></div></header>
 
 <main>
 <section class="navy"><div class="in hero"><div class="who"><h1>In 2025, India sold Germany more vehicle parts than it bought</h1><div><p>That had not happened in any of the previous nine years. In 2016 Germany's parts exports were more than twice India's.</p><p class="soft" style="font-size:16px">Trade policy paper by Jacob George, Lee Kuan Yew School, September 2026</p></div></div></div></section>
@@ -39,7 +43,7 @@ math{font-size:1.15em}
     <div>
       <h3 id="t1"></h3><div class="lg"><span><s style="background:var(--c0)"></s>India to Germany</span><span><s style="background:var(--ink)"></s>Germany to India</span><span class="soft">US$ million</span></div>
       <svg class="plot" id="flow" height="290" role="img" aria-labelledby="t1"></svg>
-      <h3 id="t2" style="margin-top:32px">How two-way is the trade?</h3><p class="soft sm" style="margin-bottom:8px">Grubel–Lloyd index: 0 is all one way, 1 is perfectly balanced</p>
+      <h3 id="t2" style="margin-top:32px">How two-way is the trade?</h3><p class="soft sm" id="t3" style="margin-bottom:8px">Grubel–Lloyd index: 0 is all one way, 1 is perfectly balanced<br class="mo"><b class="mo" id="gv"></b></p>
       <svg class="plot" id="index" height="170" role="img" aria-labelledby="t2"></svg>
     </div>
     <div>
@@ -112,7 +116,7 @@ function draw(){
   $('t1').textContent=p.n+(p.id==='all'?'':` (${p.hs})`);
   chart($('flow'),[{d:p.x,c:'var(--c0)'},{d:p.m,c:'var(--ink)'}],top,[0,top/2,top],v=>v.toLocaleString('en'),v=>v>=20?Math.round(v).toLocaleString('en'):f1(v));
   chart($('index'),[{d:Y.map((_,i)=>gl(p,i)),c:'var(--ink)'}],1,[0,.5,1],v=>v,v=>v.toFixed(3));
-  $('yr').textContent=Y[k];$('vx').textContent=usd(x);$('vm').textContent=usd(m);$('prev').disabled=!k;$('next').disabled=k===9;
+  $('yr').textContent=Y[k];$('gv').textContent=Y[k]+': '+g.toFixed(3);$('vx').textContent=usd(x);$('vm').textContent=usd(m);$('prev').disabled=!k;$('next').disabled=k===9;
   $('bal').innerHTML=`<strong style="font-weight:600">${d>0?'India':'Germany'} sold ${usd(Math.abs(d))} more</strong> than it bought`;
   const A=p.id==='all';
   $('math').innerHTML=(A?
@@ -134,6 +138,6 @@ draw();
 const ro=new ResizeObserver(draw);ro.observe($('flow'));
 }
 </script>
-<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js?v=fc24f140" defer></script>
 </body>
 </html>

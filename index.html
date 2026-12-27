@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
 <title>Jacob George | Trade and economic policy</title>
 <meta name="description" content="Trade and economic policy research by Jacob George, with India and Asia in focus. Interactive dashboards on chip investment, India-Germany trade and the dollar.">
 <link rel="canonical" href="https://jac0bgeorge.github.io/">
@@ -14,18 +16,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314202e'/%3E%3Cpath d='M8 52h12V42h12V32h12V22h12v30z' fill='%2386b6ef'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=91d6bfda">
+<link rel="stylesheet" href="/assets/site.css?v=74ff88ea">
 <style>
 .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px;padding-block:clamp(36px,5vw,60px) 14px}.cap .serif{font-size:clamp(20px,2.4vw,24px);line-height:1.25}
 .strip{display:flex;gap:2px;height:clamp(130px,17vw,200px)}
+.under{padding-block:16px 28px}#now{display:none}
 .navy .pj:hover{box-shadow:inset 0 0 0 3px #fff}
 .role{display:grid;grid-template-columns:minmax(0,10em) minmax(0,16em) minmax(0,1fr);gap:4px 40px;padding-block:20px;border-top:1px solid var(--line)}.role:last-of-type{border-bottom:1px solid var(--line)}
 .role .when{font-weight:600;color:var(--blue)}
+@media(max-width:700px){.srows{display:grid;gap:14px;padding:0 max(20px,4vw)}.srows p{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:5px}.srows p i{width:14px;height:14px}.srows p b{font-weight:600;margin-left:auto}.srows .bar{display:flex;gap:2px;height:50px}
+.navy .pj:hover{box-shadow:none}.srows .pj[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff}
+#stripKey{display:none}#now{display:flex;margin-bottom:18px;padding:10px 14px;background:rgb(255 255 255/.09);text-decoration:none;font-size:16px;line-height:1.35}#now i{width:14px;height:40px;flex:none}#now u{margin-left:auto;text-underline-offset:.2em;white-space:nowrap}}
 @media(max-width:900px){.role{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><a href="/" aria-current="page">Home</a><a href="/chip-projects/">Chip projects</a><a href="/research/">Research</a><a href="/ai-policy/">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></nav></div></header>
+<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><button class="mb" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button><div class="lnk" id="menu"><a href="/" aria-current="page">Home</a><a href="/chip-projects/">Chip projects</a><a href="/research/">Research</a><a href="/ai-policy/">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></div></nav></div></header>
 
 <main>
 <section class="navy">
@@ -36,9 +42,10 @@
       <p class="links" style="margin-top:20px"><a class="btn" href="/jacob-george-resume.pdf?v=c5a353c0">Resume (PDF)</a><a href="https://www.linkedin.com/in/jacob-george-240492188/">LinkedIn</a><a href="mailto:jacob.george@u.nus.edu">Email</a><a href="https://open.spotify.com/episode/1jDBi7pvs3N1M033koP90D">Podcast</a></p></div>
     </div>
     <div class="cap"><p class="serif">What happened to $215 billion of foreign chip investment</p><p class="soft sm">36 projects, status at 30 September 2026</p></div>
+    <a class="mo now" id="now" href="/chip-projects/" aria-live="polite"></a>
   </div>
   <div class="strip" id="strip"></div>
-  <div class="in" style="padding-block:16px 28px"><div class="key" id="stripKey"></div></div>
+  <div class="in under"><div class="key" id="stripKey"></div></div>
 </section>
 <section class="sec wash"><div class="in">
   <div class="lead"><h2>Experience</h2><p class="soft">5+ years of experience, including more than three at Invest India, where I worked with ministries and state governments on trade, small business and AI policy.</p></div>
@@ -74,6 +81,11 @@
 
 <script>
 const $=i=>document.getElementById(i);
+// Slide a finger along a bar: picks the block nearest to it, however thin
+const slide=(el,box,fn)=>{let bar=null;const at=x=>{let n=null,d=1e9;for(const c of bar.children){const r=c.getBoundingClientRect(),g=Math.max(r.left-x,0,x-r.right);if(g<d)d=g,n=c}if(n)fn(n)};
+el.addEventListener('pointerdown',e=>{bar=e.target.closest(box);if(bar)at(e.clientX)});
+el.addEventListener('pointermove',e=>{if(bar&&(e.buttons||e.pointerType==='touch'))at(e.clientX)});
+for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>bar=null)};
 // Old links such as /#dollar now have their own address
 const OLD=['chip-projects','india-germany-trade','dollar','policing-in-brazil','more-research','experience'],old=location.hash.slice(1);
 if(OLD.includes(old))location.replace('/'+old.replace('more-','')+'/');
@@ -81,12 +93,18 @@ if(OLD.includes(old))location.replace('/'+old.replace('more-','')+'/');
 const D=[{"id":"US-01","n":"TSMC Arizona","t":"TSMC Arizona, fabs 1 to 3","cap":65,"s":0,"sl":"Producing"},{"id":"US-05","n":"GlobalWafers","t":"GlobalWafers, silicon wafer plant","cap":3.5,"s":0,"sl":"Producing"},{"id":"IN-01","n":"Micron Gujarat","t":"Micron, Sanand assembly and test","cap":2.349,"s":0,"sl":"Producing"},{"id":"MY-02","n":"Infineon Kulim 1","t":"Infineon, Kulim phase 1","cap":2.293,"s":0,"sl":"Producing"},{"id":"MY-06","n":"AT&S Kulim","t":"AT&S, Kulim substrate plant","cap":2.084,"s":0,"sl":"Producing"},{"id":"MY-05","n":"TI Melaka","t":"Texas Instruments, Melaka","cap":1.226,"s":0,"sl":"Producing"},{"id":"MY-08","n":"Micron Penang","t":"Micron, Batu Kawan assembly and test","cap":1,"s":0,"sl":"Producing"},{"id":"MY-12","n":"Bosch Penang","t":"Bosch, Penang chip testing site","cap":0.397,"s":0,"sl":"Producing"},{"id":"MY-10","n":"Lam Research","t":"Lam Research, Batu Kawan plant","cap":0.245,"s":0,"sl":"Producing"},{"id":"US-03","n":"Samsung Taylor","t":"Samsung, Taylor and Austin","cap":37,"s":1,"sl":"Making samples or first output"},{"id":"DE-01","n":"ESMC Dresden","t":"ESMC, Dresden fab","cap":11.464,"s":1,"sl":"Under construction"},{"id":"MY-01","n":"Intel Penang","t":"Intel, Penang and Kulim packaging","cap":7,"s":1,"sl":"Under construction, delayed"},{"id":"US-04","n":"SK hynix Indiana","t":"SK hynix, memory packaging plant","cap":3.87,"s":1,"sl":"Under construction"},{"id":"US-08","n":"Bosch California","t":"Bosch, Roseville silicon carbide fab","cap":2,"s":1,"sl":"Making samples or first output"},{"id":"US-09","n":"Absolics","t":"Absolics, glass substrate plant","cap":0.6,"s":1,"sl":"Making samples or first output"},{"id":"IN-02","n":"HCL-Foxconn","t":"HCL and Foxconn, Jewar plant","cap":0.387,"s":1,"sl":"Under construction"},{"id":"IN-03","n":"3D Glass","t":"3D Glass Solutions, Bhubaneswar","cap":0.203,"s":1,"sl":"Under construction"},{"id":"MY-03","n":"Infineon Kulim 2","t":"Infineon, Kulim phase 2","cap":5.732,"s":2,"sl":"Paused"},{"id":"DE-08","n":"Intel Magdeburg","t":"Intel, Magdeburg fabs","cap":34.392,"s":3,"sl":"Cancelled"},{"id":"IN-05","n":"Vedanta-Foxconn","t":"Vedanta and Foxconn, Dholera fabs","cap":16.063,"s":3,"sl":"Cancelled"},{"id":"DE-09","n":"Wolfspeed Saarland","t":"Wolfspeed and ZF, Saarland fab","cap":3,"s":3,"sl":"Cancelled"},{"id":"MY-09","n":"ams OSRAM","t":"ams OSRAM, Kulim microLED fab","cap":0.917,"s":3,"sl":"Cancelled"},{"id":"US-06","n":"GlobalFoundries","t":"GlobalFoundries, Malta expansion","cap":11.6,"s":4,"sl":"Not verified"},{"id":"MY-04","n":"TI Kuala Lumpur","t":"Texas Instruments, Kuala Lumpur","cap":2.353,"s":4,"sl":"Not verified"},{"id":"MY-14","n":"Nexperia expansion","t":"Nexperia, Seremban expansion","cap":0.294,"s":4,"sl":"Not verified"},{"id":"US-11","n":"Powerex","t":"Powerex, power module line","cap":0.015,"s":4,"sl":"Not verified"}];
 const S=['Producing','Broken ground, not yet producing','Paused','Cancelled','Not verified'];
 const usd=v=>v>=10?'$'+Math.round(v)+'bn':v>=1?'$'+v.toFixed(1)+'bn':'$'+Math.round(v*1000)+'m';
-$('strip').innerHTML=D.map(d=>`<a class="pj k${d.s}" href="/chip-projects/#${d.id}" style="flex-grow:${d.cap}" title="${d.n}, ${usd(d.cap)}" aria-label="${d.t}, ${usd(d.cap)}, ${d.sl}"><span><b>${d.n}</b>${usd(d.cap)}</span></a>`).join('');
+const wide=()=>{$('strip').className='strip';$('strip').innerHTML=D.map(d=>`<a class="pj k${d.s}" href="/chip-projects/#${d.id}" style="flex-grow:${d.cap}" title="${d.n}, ${usd(d.cap)}" aria-label="${d.t}, ${usd(d.cap)}, ${d.sl}"><span><b>${d.n}</b>${usd(d.cap)}</span></a>`).join('')};
 $('stripKey').innerHTML=S.map((n,i)=>`<span><i class="k${i}"></i>${n} ${usd(D.filter(d=>d.s===i).reduce((t,d)=>t+d.cap,0))}</span>`).join('');
 const fit=()=>document.querySelectorAll('.pj span').forEach(s=>{const p=s.parentNode;s.classList.toggle('no',s.offsetWidth>p.clientWidth-s.offsetLeft-4)});
-new ResizeObserver(fit).observe($('strip'));document.fonts?.ready.then(fit);
+// Phones: a bar for each status, with the project under your finger named below
+const tot=i=>D.filter(d=>d.s===i).reduce((t,d)=>t+d.cap,0),most=Math.max(...S.map((_,i)=>tot(i)));
+const pick=i=>{const d=D.find(q=>q.id===i);$('strip').querySelectorAll('.pj').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===i));$('now').innerHTML=`<i class="k${d.s}"></i><span><b>${d.n}, ${usd(d.cap)}</b><br>${d.sl}</span><u>See project</u>`;$('now').href='/chip-projects/#'+d.id};
+const narrow=()=>{$('strip').className='srows';$('strip').innerHTML=S.map((n,i)=>`<div><p><i class="k${i}"></i>${n}<b>${usd(tot(i))}</b></p><div class="bar" style="width:${tot(i)/most*100}%">${D.filter(d=>d.s===i).map(d=>`<button class="pj k${d.s}" data-id="${d.id}" style="flex-grow:${d.cap}" aria-label="${d.t}, ${usd(d.cap)}"><span><b>${d.n}</b>${usd(d.cap)}</span></button>`).join('')}</div></div>`).join('');pick(D[0].id)};
+slide($('strip'),'.bar',b=>b.dataset.id&&pick(b.dataset.id));$('strip').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!e.detail)pick(b.dataset.id)});
+const small=matchMedia('(max-width:700px)'),lay=()=>{(small.matches?narrow:wide)();fit()};
+lay();small.addEventListener('change',lay);new ResizeObserver(fit).observe($('strip'));document.fonts?.ready.then(fit);
 }
 </script>
-<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js?v=fc24f140" defer></script>
 </body>
 </html>

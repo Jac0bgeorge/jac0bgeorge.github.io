@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
 <title>Beyond Subsidies: what happened to $215 billion of chip projects | Jacob George</title>
 <meta name="description" content="36 foreign chip projects in the United States, Germany, India and Malaysia, tracked to 30 September 2026. When do subsidies turn announcements into production?">
 <link rel="canonical" href="https://jac0bgeorge.github.io/chip-projects/">
@@ -14,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314202e'/%3E%3Cpath d='M8 52h12V42h12V32h12V22h12v30z' fill='%2386b6ef'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=91d6bfda">
+<link rel="stylesheet" href="/assets/site.css?v=74ff88ea">
 <style>
 .cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:center;padding-block:clamp(36px,5vw,56px)}
 .cover .serif{font-weight:400;font-size:clamp(22px,2.7vw,28px);line-height:1.3;color:#d5e3f5;margin-block:18px 26px}
@@ -49,14 +51,18 @@
 .gates ul{padding-left:18px;font-size:16px;margin-top:10px}.gates li{margin-bottom:6px}
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.ab h3{margin-bottom:6px}.ab p+p{margin-top:10px}
 math{font-size:1.15em}
+#now{display:none}
+@media(max-width:860px){#now{display:flex;gap:0;position:sticky;bottom:0;z-index:5;margin:18px calc(-1*max(20px,4vw)) 0;padding:0 max(8px,2vw) env(safe-area-inset-bottom);background:var(--ink);color:#fff}
+#now button{min-height:60px;border:0;background:none;cursor:pointer;font-size:20px;flex:none;width:48px}#now #nowT{flex:1;width:auto;display:flex;align-items:center;gap:12px;text-align:left;font-size:16px;line-height:1.3;padding:0 6px}#nowT i{width:14px;height:38px;flex:none}#nowT u{margin-left:auto;text-underline-offset:.2em}}
 @media(max-width:1000px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair>h3,.pair .miss{grid-column:1/-1}.pair>h3{padding:18px 0 6px}.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates .last{grid-column:1/-1}}
 @media(max-width:860px){.cover,.halves,.sub{grid-template-columns:minmax(0,1fr)}.ladder{justify-self:start}.ladder text{font-size:20px}.cond{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.pair,.ab,.gates{grid-template-columns:minmax(0,1fr)}.mx{grid-template-columns:minmax(0,1fr)}.mx>h4{display:none}.mx>h3{padding:16px 0 4px}.mx .y::before{content:"Region already makes this";display:block;color:var(--soft);font-size:16px}.mx .z::before{content:"Region does not";display:block;color:var(--soft);font-size:16px}
-.grid{grid-template-columns:3.6em repeat(4,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1.1fr);font-size:13px}.dot{width:22px;height:22px}.hb{grid-template-columns:minmax(0,1fr) 3em}.hb span{grid-column:1/-1}}
+@media(max-width:700px){.ctl>div{width:100%}#pt{margin-bottom:14px}.pairs .pair{display:none}.pairs .pair.on{display:grid}.pair>h3{display:none}.pair,.ab,.gates{grid-template-columns:minmax(0,1fr)}.mx{grid-template-columns:minmax(0,1fr)}.mx>h4{display:none}.mx>h3{padding:16px 0 4px}.mx .y::before{content:"Region already makes this";display:block;color:var(--soft);font-size:16px}.mx .z::before{content:"Region does not";display:block;color:var(--soft);font-size:16px}
+.grid{grid-template-columns:3.6em repeat(4,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1.1fr);font-size:13px}.dots{gap:7px}.dot{width:24px;height:24px}.hb{grid-template-columns:minmax(0,1fr) 3em}.hb span{grid-column:1/-1}}
+@media(max-width:380px){math{font-size:.98em}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><a href="/">Home</a><a href="/chip-projects/" aria-current="page">Chip projects</a><a href="/research/">Research</a><a href="/ai-policy/">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></nav></div></header>
+<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><button class="mb" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button><div class="lnk" id="menu"><a href="/">Home</a><a href="/chip-projects/" aria-current="page">Chip projects</a><a href="/research/">Research</a><a href="/ai-policy/">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></div></nav></div></header>
 
 <main>
 <section class="navy"><div class="in cover">
@@ -75,6 +81,7 @@ math{font-size:1.15em}
 </div></section>
 <section class="sec" style="padding-top:0"><div class="in">
   <div class="lead"><h2>Same country, same rules, opposite outcomes</h2><p class="soft">Governments are competing hard. The US has set aside $39 billion for chip factories and India about Rs 2 trillion. Yet in each pair below, the project that stalled or slipped lacked something its peer had.</p></div>
+  <div class="seg three mo" id="pt" role="group" aria-label="Country"></div>
   <div class="pairs" id="pairs"></div>
   <div class="key" style="margin-top:16px"><span><i class="P"></i>In place when announced</span><span><i class="W"></i>Weak</span><span><i class="A"></i>Absent</span></div>
 </div></section>
@@ -86,7 +93,8 @@ math{font-size:1.15em}
     <label class="chk"><input type="checkbox" id="jv">Add 3 proposed Indian ventures</label>
   </div>
   <div class="dash">
-    <div><p class="say" id="say" aria-live="polite"></p><div id="rows"></div><div class="key" id="rowKey"></div><p class="soft sm" id="und" style="margin-top:10px"></p></div>
+    <div><p class="say" id="say" aria-live="polite"></p><div id="rows"></div><div class="key" id="rowKey"></div><p class="soft sm" id="und" style="margin-top:10px"></p>
+      <div class="mo now" id="now"><button id="back" aria-label="Previous project">←</button><button id="nowT"></button><button id="fwd" aria-label="Next project">→</button></div></div>
     <div class="one" id="panel"><label class="sm soft" for="pick">Pick a project, or select any block</label><select class="pick" id="pick"></select><div id="one" aria-live="polite"></div></div>
   </div>
 </div></section>
@@ -168,6 +176,11 @@ math{font-size:1.15em}
 
 <script>
 const $=i=>document.getElementById(i);
+// Slide a finger along a bar: picks the block nearest to it, however thin
+const slide=(el,box,fn)=>{let bar=null;const at=x=>{let n=null,d=1e9;for(const c of bar.children){const r=c.getBoundingClientRect(),g=Math.max(r.left-x,0,x-r.right);if(g<d)d=g,n=c}if(n)fn(n)};
+el.addEventListener('pointerdown',e=>{bar=e.target.closest(box);if(bar)at(e.clientX)});
+el.addEventListener('pointermove',e=>{if(bar&&(e.buttons||e.pointerType==='touch'))at(e.clientX)});
+for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>bar=null)};
 { // Staircase illustration
 const L=[['Announced'],['Incentive','awarded'],['Construction'],['Tools','installed'],['Commercial','production']],C=['#2d4560','#335b88','#2f6db5','#5b95dc','#a9ccf6'];
 let s='<defs>'+C.map((c,i)=>`<linearGradient id="g${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c}" stop-opacity=".62"/><stop offset="1" stop-color="${c}" stop-opacity=".04"/></linearGradient><linearGradient id="h${i}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c}" stop-opacity=".36"/><stop offset="1" stop-color="${c}" stop-opacity=".02"/></linearGradient>`).join('')+'</defs>';
@@ -206,7 +219,7 @@ function rows(){
 }
 const C=['Demand','Technology','Ecosystem','Investor'],PW={P:'yes',W:'partly',A:'no',U:'unknown'},tiles=k=>`<div class="tiles">${C.map((c,i)=>`<span class="${k[i]}" title="${c}: ${PW[k[i]]}">${c}</span>`).join('')}</div>`;
 function one(){
-  const d=id(cur);$('pick').value=cur;
+  const d=id(cur);$('pick').value=cur;$('nowT').innerHTML=`<i class="k${d.s}"></i><span><b>${d.n}${d.cap?', '+usd(d.cap):''}</b><br>${['Producing','Broken ground','Paused','Cancelled','Not verified'][d.s]}</span><u>Details</u>`;
   $('one').innerHTML=`<p class="tag"><i class="k${d.s}"></i>${d.sl}</p><p class="serif">${d.t}</p><p>${d.w}</p>${d.k?tiles(d.k):''}<dl><dt>Investment</dt><dd>${d.cap?usd(d.cap):'Not disclosed'}</dd><dt>Investor</dt><dd>${d.inv}, ${d.home}</dd><dt>Where</dt><dd>${d.loc}, ${d.c}</dd><dt>Support</dt><dd>${d.sup}</dd><dt>Source</dt><dd><a href="${href(d)}">${new URL(d.src).hostname.replace('www.','')}</a></dd></dl>`;mark();
 }
 // Pairs
@@ -215,6 +228,9 @@ const pr=[['Germany','DE-01','On track',0,'Up to 50% of cost in aid. Ground brok
 ['United States','US-01','Producing, late',1,'Grant of 10% of cost. Apple committed as a buyer. First fab in production since late 2024, the second about a year behind.','US-03','About 3 years late',1,'Grants of 13.5% of cost. First output September 2026.','No customer at announcement. The fab waited for the Tesla contract of July 2025.']];
 const cell=(i,l,c,t)=>`<div><div class="hd"><h4>${id(i).n}</h4><span class="pill k${c}">${l}</span></div>${tiles(id(i).k)}<p>${t}</p></div>`;
 $('pairs').innerHTML=pr.map(p=>`<div class="pair"><h3>${p[0]}</h3>${cell(...p.slice(1,5))}${cell(...p.slice(5,9))}<div class="miss"><h4>What was missing</h4><p>${p[9]}</p></div></div>`).join('');
+$('pt').innerHTML=pr.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+const pair=i=>[...$('pairs').children].forEach((e,j)=>{e.classList.toggle('on',i===j);$('pt').children[j].setAttribute('aria-pressed',i===j)});
+pair(0);$('pt').addEventListener('click',e=>{if(e.target.dataset.i)pair(+e.target.dataset.i)});
 // Support share
 const sf={'IN-02':'rule ceiling','IN-01':'published rule','IN-05':'offered, never approved','DE-01':'upper bound','DE-08':'agreed','DE-09':'reported plan'};
 $('subs').innerHTML=[['India','Micron, on up to 70%, is producing about 15 months late. Vedanta-Foxconn, offered 50% under the same scheme, collapsed.'],['Germany','ESMC, on up to 50%, is on track. Intel, with 33% agreed, cancelled.'],['United States','Grants cluster between 10% and 14% for projects that are on track, late or unverified alike.']].map(([c,t])=>`<div class="sub"><div><h3>${c}</h3><p class="soft">${t}</p></div><div>${D.filter(d=>d.c===c&&d.x&&!d.jv).sort((a,b)=>b.x-a.x).map(d=>`<div class="hb"><span>${d.n}${sf[d.id]?` <span class="soft">(${sf[d.id]})</span>`:''}</span><i class="k${Q[d.o]}" style="width:${d.x/.8*100}%"></i><b>${Math.round(d.x*100)}%</b></div>`).join('')}</div></div>`).join('');
@@ -228,15 +244,19 @@ const cl=(fab,fitE)=>ver.filter(d=>(d.st==='Chip fabs')===fab&&(d.k[2]==='P')===
 const tally=a=>QN.map((n,i)=>[a.filter(d=>d.o===Object.keys(Q)[i]).length,n.toLowerCase()]).filter(x=>x[0]).map(x=>x.join(' ')).join(', ');
 $('mx').innerHTML='<h4></h4><h4>Region already makes this</h4><h4>Region does not</h4>'+[['Chip fabs',true],['Packaging, materials and equipment',false]].map(([n,f])=>`<h3>${n}</h3>`+[true,false].map(e=>{const a=cl(f,e),t=tally(a);return `<div class="${e?'y':'z'}"><p>${t[0].toUpperCase()+t.slice(1)}</p><ul>${a.map(d=>`<li class="k${Q[d.o]}">${d.n}</li>`).join('')}</ul></div>`}).join('')).join('');
 const pickIt=i=>{if(id(i).jv&&!jv)return;cur=i;one()};
-document.addEventListener('click',e=>{const b=e.target.closest('.pj[data-id]');if(!b)return;pickIt(b.dataset.id);if(innerWidth<861)$('panel').scrollIntoView({block:'center'})});
+document.addEventListener('click',e=>{const b=e.target.closest('.pj[data-id]');if(!b)return;pickIt(b.dataset.id)});
+// Phones: the picked project stays in a bar at the bottom of the screen while the chart is in view
+slide($('rows'),'.bar',b=>{if(b.dataset.id&&b.dataset.id!==cur)pickIt(b.dataset.id)});
+const step=n=>{const a=[...$('rows').querySelectorAll('.pj')].map(b=>b.dataset.id);pickIt(a[(a.indexOf(cur)+n+a.length)%a.length])};
+$('back').addEventListener('click',()=>step(-1));$('fwd').addEventListener('click',()=>step(1));$('nowT').addEventListener('click',()=>$('panel').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 $('pick').addEventListener('change',e=>pickIt(e.target.value));
 const seg=(el,o,get,put)=>{$(el).innerHTML=Object.entries(o).map(([k,n])=>`<button data-k="${k}" aria-pressed="${k===get()}">${n}</button>`).join('');$(el).addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;put(k);[...$(el).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));rows();one()})};
 seg('by',by,()=>g,k=>g=k);seg('mode',{cap:'Investment',n:'Projects'},()=>m,k=>m=k);
 $('jv').addEventListener('change',e=>{jv=e.target.checked;if(!jv&&id(cur).jv)cur='DE-08';rows();one()});
-const named=()=>{const i=location.hash.slice(1);if(!id(i)||id(i).jv)return;pickIt(i);$('panel').scrollIntoView({block:'center'})};
+const named=()=>{const i=location.hash.slice(1);if(!id(i)||id(i).jv)return;pickIt(i);$('panel').scrollIntoView({block:innerWidth<861?'start':'center'})};
 rows();one();named();addEventListener('hashchange',named);addEventListener('load',named);new ResizeObserver(fit).observe($('rows'));document.fonts?.ready.then(fit);
 }
 </script>
-<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js?v=fc24f140" defer></script>
 </body>
 </html>

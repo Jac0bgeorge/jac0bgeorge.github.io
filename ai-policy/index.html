@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.classList.add('js')</script>
 <title>AI policy | Jacob George</title>
 <meta name="description" content="Training officials and diplomats in responsible AI, designing AI tools for government and advising ministries. Work by Jacob George at Invest India.">
 <link rel="canonical" href="https://jac0bgeorge.github.io/ai-policy/">
@@ -14,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314202e'/%3E%3Cpath d='M8 52h12V42h12V32h12V22h12v30z' fill='%2386b6ef'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=91d6bfda">
+<link rel="stylesheet" href="/assets/site.css?v=74ff88ea">
 <style>
 figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcaption{font-size:16px;color:var(--soft);margin-top:10px}
 .when{font-weight:600;color:var(--blue)}
@@ -24,11 +26,11 @@ figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcapt
 .item+.item{margin-top:64px;padding-top:64px;border-top:1px solid var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;margin-block:44px}.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
 .two .serif,.args .serif{font-size:22px;margin-bottom:8px}
-@media(max-width:860px){.ses,.two,.args,.tri{grid-template-columns:minmax(0,1fr)}.item+.item{margin-top:44px;padding-top:44px}}
+@media(max-width:860px){.ses,.two,.args{grid-template-columns:minmax(0,1fr)}.pano{overflow-x:auto;margin-inline:calc(-1*max(20px,4vw));padding-inline:max(20px,4vw);scrollbar-width:none}.pano::-webkit-scrollbar{display:none}figure .pano img{height:200px;width:auto;max-width:none}.item+.item{margin-top:44px;padding-top:44px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><a href="/">Home</a><a href="/chip-projects/">Chip projects</a><a href="/research/">Research</a><a href="/ai-policy/" aria-current="page">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></nav></div></header>
+<header class="top"><div class="in"><nav aria-label="Main"><a href="/">Jacob George</a><button class="mb" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button><div class="lnk" id="menu"><a href="/">Home</a><a href="/chip-projects/">Chip projects</a><a href="/research/">Research</a><a href="/ai-policy/" aria-current="page">AI policy</a><a href="/experience/">Experience</a><a href="#foot">Contact</a></div></nav></div></header>
 
 <main>
 <section class="navy"><div class="in hero"><div class="who"><h1>Helping governments use AI responsibly</h1><div><p>At Invest India I worked on AI training and policy: teaching officials and diplomats, designing tools for government and advising ministries.</p></div></div></div></section>
@@ -44,7 +46,7 @@ figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcapt
   <div class="lead"><h2>Training India's ministries</h2><p class="soft">Workshops I helped run as part of Invest India's AI team, led by Dr. Preet Deep Singh.</p></div>
   <div class="item">
     <div class="grp"><p class="when">October 2024</p><h3>200+ officials in three departments, in one week</h3></div>
-    <div class="tri">
+    <div class="tri swipe" tabindex="0" role="group" aria-label="Photos from the sessions">
       <div><img src="/assets/photos/ugc.jpg" width="960" height="540" loading="lazy" alt="Thirteen people standing behind a conference table, under a University Grants Commission sign"><h4>University Grants Commission</h4><p>The ethical use of AI in education, and how the commission could use it in its own work. Chaired by the UGC Vice Chairman.</p></div>
       <div><img src="/assets/photos/darpg.jpg" width="800" height="450" loading="lazy" alt="Officials standing around a long conference table"><h4>Administrative Reforms and Public Grievances</h4><p>Responsible AI in government administration, with better workflows and good practice for adopting it.</p></div>
       <div><img src="/assets/photos/pension.jpg" width="800" height="450" loading="lazy" alt="Officials standing in a row in front of the department sign"><h4>Pension and Pensioners&#39; Welfare</h4><p>Responsible AI in pension services, to make pension management more efficient.</p></div>
@@ -58,7 +60,7 @@ figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcapt
   </div>
   <div class="item">
     <div class="grp"><p class="when">July 2024</p><h3>400+ officials in a few weeks</h3><p>A week of intensive training at DPIIT, and a workshop at the Ministry of Statistics and Programme Implementation that drew ten ministries and was chaired by its Secretary. Both were run with the Capacity Building Commission.</p></div>
-    <div class="tri">
+    <div class="tri swipe" tabindex="0" role="group" aria-label="Photos from the sessions">
       <div><img src="/assets/photos/mospi.jpg" width="960" height="540" loading="lazy" alt="Eleven people standing behind a table, in front of a Government of India sign"><h4>Workshop at the statistics ministry</h4></div>
       <div><img src="/assets/photos/july-2024-a.jpg" width="800" height="450" loading="lazy" alt="About 40 officials standing in a hall in front of three Indian flags"><h4>AI training, July 2024</h4></div>
       <div><img src="/assets/photos/july-2024-b.jpg" width="800" height="450" loading="lazy" alt="About 25 officials standing in a hall, with screens reading Thank you"><h4>AI training, July 2024</h4></div>
@@ -77,7 +79,7 @@ figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcapt
       <div><p class="serif">How countries regulate AI</p><p>How different governments are approaching AI governance, and what is working where.</p></div>
       <div><p class="serif">India's own path</p><p>What sets India's "innovation friendly, harm based" framework apart from other models.</p></div>
     </div>
-    <figure><img src="/assets/photos/ssifs-myanmar.jpg" width="1280" height="322" loading="lazy" alt="Group photo of about 35 participants in formal dress, standing in a conference room"><figcaption>Participants from Myanmar at a training session.</figcaption></figure>
+    <figure><div class="pano"><img src="/assets/photos/ssifs-myanmar.jpg" width="1280" height="322" loading="lazy" alt="Group photo of about 35 participants in formal dress, standing in a conference room"></div><figcaption>Participants from Myanmar at a training session.<span class="mo"> Swipe to see everyone.</span></figcaption></figure>
   </div>
   <div class="item">
   <div class="ses">
@@ -110,6 +112,6 @@ figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcapt
   <div style="display:grid;justify-items:start;font-size:20px"><a href="mailto:jacob.george@u.nus.edu">jacob.george@u.nus.edu</a><a href="mailto:jacob.geo14@gmail.com">jacob.geo14@gmail.com</a><a href="https://www.linkedin.com/in/jacob-george-240492188/">LinkedIn</a><a href="/jacob-george-resume.pdf?v=c5a353c0">Resume (PDF)</a></div>
 </div></footer>
 
-<script src="/assets/count.js" defer></script>
+<script src="/assets/site.js?v=fc24f140" defer></script>
 </body>
 </html>
