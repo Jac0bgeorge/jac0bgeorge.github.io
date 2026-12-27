@@ -16,11 +16,15 @@
 <link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=731396eb">
 <style>
-figure{margin:0}figure img{display:block;width:100%;height:auto}figcaption{font-size:16px;color:var(--soft);margin-top:10px}
-.ses{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px 56px;align-items:start}.ses h3{font-size:22px;margin-bottom:12px}.ses p+p{margin-top:14px}
+figure{margin:0}figure img,.tri img{display:block;width:100%;height:auto}figcaption{font-size:16px;color:var(--soft);margin-top:10px}
+.when{font-weight:600;color:var(--blue)}
+.ses{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:start}.ses h3,.grp h3{font-size:24px;margin-block:2px 12px}.ses p+p:not(.when+p){margin-top:14px}
+.grp{max-width:44em;margin-bottom:26px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}.tri img{aspect-ratio:16/9;object-fit:cover}.tri h4{margin-block:14px 4px}
+.item+.item{margin-top:64px;padding-top:64px;border-top:1px solid var(--line)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;margin-block:44px}.args{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
 .two .serif,.args .serif{font-size:22px;margin-bottom:8px}
-@media(max-width:860px){.ses,.two,.args{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ses,.two,.args,.tri{grid-template-columns:minmax(0,1fr)}.item+.item{margin-top:44px;padding-top:44px}}
 </style>
 </head>
 <body>
@@ -35,18 +39,60 @@ figure{margin:0}figure img{display:block;width:100%;height:auto}figcaption{font-
     <div><p class="serif">10+</p><p>countries whose diplomats joined the training.</p></div>
   </div>
 </div></section>
-<section class="sec wash" id="training"><div class="in">
-  <div class="lead"><h2>Responsible AI for diplomats and visiting fellows</h2><p class="soft">Sushma Swaraj Institute of Foreign Service, the training institute of India's Ministry of External Affairs.</p></div>
-  <!-- Sessions: copy one block per session -->
+
+<section class="sec wash" id="ministries"><div class="in">
+  <div class="lead"><h2>Training India's ministries</h2><p class="soft">Workshops I helped run as part of Invest India's AI team, led by Dr. Preet Deep Singh.</p></div>
+  <div class="item">
+    <div class="grp"><p class="when">October 2024</p><h3>200+ officials in three departments, in one week</h3></div>
+    <div class="tri">
+      <div><img src="/assets/photos/ugc.jpg" width="960" height="540" loading="lazy" alt="Thirteen people standing behind a conference table, under a University Grants Commission sign"><h4>University Grants Commission</h4><p>The ethical use of AI in education, and how the commission could use it in its own work. Chaired by the UGC Vice Chairman.</p></div>
+      <div><img src="/assets/photos/darpg.jpg" width="800" height="450" loading="lazy" alt="Officials standing around a long conference table"><h4>Administrative Reforms and Public Grievances</h4><p>Responsible AI in government administration, with better workflows and good practice for adopting it.</p></div>
+      <div><img src="/assets/photos/pension.jpg" width="800" height="450" loading="lazy" alt="Officials standing in a row in front of the department sign"><h4>Pension and Pensioners&#39; Welfare</h4><p>Responsible AI in pension services, to make pension management more efficient.</p></div>
+    </div>
+  </div>
+  <div class="item">
   <div class="ses">
-    <figure><img src="/assets/photos/ssifs-know-india.jpg" width="1280" height="590" alt="Group photo of about 35 participants in a seminar room, in front of a screen showing the institute's crest"><figcaption>Fellows of the Know India Programme at the institute.</figcaption></figure>
-    <div><h3>Fifth session: Know India Programme</h3><p>We ran our fifth session at the institute, on responsible AI and regulation, for visiting fellows of the ministry's Know India Programme. Dr. Preet Deep Singh led the sessions and I supported him.</p><p>Earlier groups included diplomats and officials from Central Asia, South Asia, Africa and the EU. Each one brought a different view of the same questions.</p></div>
+    <figure><img src="/assets/photos/economic-adviser.jpg" width="1280" height="517" loading="lazy" alt="About 30 officials standing around a conference table, with a Make in India screen behind them"></figure>
+    <div><p class="when">August 2024</p><h3>AI for economic data</h3><p>An intensive workshop for the Office of the Economic Adviser in the Department for Promotion of Industry and Internal Trade (DPIIT), chaired by the Economic Adviser.</p><p>We worked on uses of AI for the Wholesale Price Index, trade and fiscal data, and the Eight Core Industries, with a focus on data security.</p></div>
   </div>
-  <div class="two">
-    <div><p class="serif">How countries regulate AI</p><p>How different governments are approaching AI governance, and what is working where.</p></div>
-    <div><p class="serif">India's own path</p><p>What sets India's "innovation friendly, harm based" framework apart from other models.</p></div>
   </div>
-  <figure><img src="/assets/photos/ssifs-myanmar.jpg" width="1280" height="322" loading="lazy" alt="Group photo of about 35 participants in formal dress, standing in a conference room"><figcaption>Participants from Myanmar at a training session.</figcaption></figure>
+  <div class="item">
+    <div class="grp"><p class="when">July 2024</p><h3>400+ officials in a few weeks</h3><p>A week of intensive training at DPIIT, and a workshop at the Ministry of Statistics and Programme Implementation that drew ten ministries and was chaired by its Secretary. Both were run with the Capacity Building Commission.</p></div>
+    <div class="tri">
+      <div><img src="/assets/photos/mospi.jpg" width="960" height="540" loading="lazy" alt="Eleven people standing behind a table, in front of a Government of India sign"><h4>Workshop at the statistics ministry</h4></div>
+      <div><img src="/assets/photos/july-2024-a.jpg" width="800" height="450" loading="lazy" alt="About 40 officials standing in a hall in front of three Indian flags"><h4>AI training, July 2024</h4></div>
+      <div><img src="/assets/photos/july-2024-b.jpg" width="800" height="450" loading="lazy" alt="About 25 officials standing in a hall, with screens reading Thank you"><h4>AI training, July 2024</h4></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="diplomats"><div class="in">
+  <div class="lead"><h2>Training diplomats and foreign officials</h2><p class="soft">Groups have included diplomats and officials from Central Asia, South Asia, Africa and the EU.</p></div>
+  <div class="item">
+  <div class="ses">
+    <figure><img src="/assets/photos/ssifs-know-india.jpg" width="1280" height="590" loading="lazy" alt="Group photo of about 35 participants in a seminar room, in front of a screen showing the institute's crest"></figure>
+    <div><p class="when">Sushma Swaraj Institute of Foreign Service</p><h3>Responsible AI and regulation</h3><p>Our fifth session at the institute that trains India's diplomats, this time for visiting fellows of the Ministry of External Affairs' Know India Programme. Dr. Preet Deep Singh led the sessions and I supported him.</p></div>
+  </div>
+    <div class="two">
+      <div><p class="serif">How countries regulate AI</p><p>How different governments are approaching AI governance, and what is working where.</p></div>
+      <div><p class="serif">India's own path</p><p>What sets India's "innovation friendly, harm based" framework apart from other models.</p></div>
+    </div>
+    <figure><img src="/assets/photos/ssifs-myanmar.jpg" width="1280" height="322" loading="lazy" alt="Group photo of about 35 participants in formal dress, standing in a conference room"><figcaption>Participants from Myanmar at a training session.</figcaption></figure>
+  </div>
+  <div class="item">
+  <div class="ses">
+    <figure><img src="/assets/photos/tanzania.jpg" width="1280" height="530" loading="lazy" alt="About 30 officials standing in a wood-panelled room, beside a screen reading Artificial Intelligence Training"></figure>
+    <div><p class="when">December 2024</p><h3>Tanzanian immigration officials</h3><p>At the V. V. Giri National Labour Institute, the jokes that usually carry a training session fell flat. Language worked instead.</p><p>Officials loved that everything could be in Swahili, and that ChatGPT's voice translation could help them talk to a vendor in Hindi.</p></div>
+  </div>
+  </div>
+</div></section>
+
+<section class="sec wash" id="design"><div class="in">
+  <h2 style="margin-bottom:32px">Teaching designers</h2>
+  <div class="ses">
+    <figure><img src="/assets/photos/nift.jpg" width="1100" height="680" loading="lazy" alt="About 40 students standing on a staircase landing"></figure>
+    <div><p class="when">25 April 2025</p><h3>Master's in Design students, NIFT Delhi</h3><p>I was invited to teach a session on the impact of AI on design, with a focus on visual media. We also discussed data analytics, UI/UX and web design.</p><p>The main takeaway: AI matters most where it opens up coding and data analytics to everyone, so designers can build what they imagine.</p></div>
+  </div>
 </div></section>
 <section class="sec"><div class="in">
   <h2 style="margin-bottom:28px">Tools, courses and advice</h2>
