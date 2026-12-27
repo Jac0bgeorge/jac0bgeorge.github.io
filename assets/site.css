@@ -50,3 +50,8 @@ footer a{text-decoration-color:#fff9;display:inline-flex;min-height:40px;align-i
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none}.btn:hover{background:#174d91}
 .navy .btn{background:#fff;color:var(--ink)}.navy .btn:hover{background:var(--pale)}
 footer .count{font-size:16px;margin-top:18px;min-height:1.55em}
+/* Dark header at the top of a page */
+.hero{padding-block:clamp(44px,6.5vw,84px)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 56px;align-items:end}
+.who p{font-size:19px}.who p+p{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 22px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
