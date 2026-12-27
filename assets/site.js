@@ -16,13 +16,13 @@ addEventListener('scroll',()=>{t=t||requestAnimationFrame(f)},{passive:true});f(
 (()=>{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const below=e=>e.getBoundingClientRect().top>innerHeight*.9,q=s=>[...document.querySelectorAll(s)];
 const see=(fn,m)=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);fn(e.target)}}),{rootMargin:`0px 0px ${m} 0px`});
-const show=see(e=>e.classList.add('on'),'-7%');
+const show=see(e=>e.classList.add('sh'),'-7%');
 const sets=['.lead>*,main .sec h2,footer h2','.figs>div','.role,.work,.li,.job','.pair,.sub,.gap,.cb','.args>div,.steps>div,.flow>div,.cond>div,.gates>div,.edu>div','.ses>*,.tri>div,.grp,.pano','.ab>div,.halves>div,.mx,.two>div'];
 const seen=new Set();for(const s of sets)for(const e of q(s)){if(!below(e)||(innerWidth<861&&e.closest('.swipe'))||seen.has(e)||[...seen].some(p=>p.contains(e)))continue;seen.add(e);
  const i=[...e.parentNode.children].indexOf(e);e.classList.add('rv');e.style.setProperty('--d',matchMedia('(max-width:860px)').matches||!e.matches('.figs>div,.args>div,.steps>div,.flow>div,.cond>div,.gates>div,.tri>div,.edu>div,.lead>*')?'0s':Math.min(i,4)*.08+'s');show.observe(e);
- e.addEventListener('transitionend',ev=>{if(ev.target===e&&ev.propertyName==='transform'){e.classList.remove('rv','on');e.style.removeProperty('--d')}})}
+ e.addEventListener('transitionend',ev=>{if(ev.target===e&&ev.propertyName==='transform'){e.classList.remove('rv','sh');e.style.removeProperty('--d')}})}
 // Charts draw themselves once
-const draw=see(e=>{e.classList.add('on');setTimeout(()=>e.classList.remove('gr','wp','dt','on'),2400)},'-14%');
+const draw=see(e=>{e.classList.add('go');setTimeout(()=>e.classList.remove('gr','wp','dt','go'),2400)},'-14%');
 for(const [s,c,k] of[['.sub>div:last-child,.gap,.cb,.gold','gr','i'],['#rows,.plot,.loop','wp',''],['#grid','dt','.dot']])for(const e of q(s)){if(!below(e))continue;e.classList.add(c);if(k)e.querySelectorAll(k).forEach((x,i)=>x.style.setProperty('--n',i));draw.observe(e)}
 // Headline numbers count up to their value
 const num=see(e=>{const full=e.textContent,m=full.match(/[\d,]*\.?\d+/);if(!m)return;const to=parseFloat(m[0].replace(/,/g,''));if(!to)return;const dp=(m[0].split('.')[1]||'').length,t0=performance.now(),D=1100;
