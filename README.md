@@ -8,3 +8,5 @@ Personal website of Jacob George: https://jac0bgeorge.github.io
 - `fonts/` holds Source Serif 4 and Source Sans 3, used under the SIL Open Font License.
 
 There is no build step. Edit a file, commit, and GitHub Pages updates the site. The menu and footer are repeated in every page, so change them in all of them. When adding a page, add it to `sitemap.xml` too.
+
+Visitor totals are collected with GoatCounter, without cookies.
